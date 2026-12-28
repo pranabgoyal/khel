@@ -11,6 +11,9 @@ import { InputError, gameId, validateGame } from './validate.js'
 
 const app = express()
 app.disable('x-powered-by')
+// Vercel replaces X-Forwarded-For at the edge. Local Express has no proxy.
+// Use the client address for both admin and member rate limits.
+if (process.env.VERCEL === '1') app.set('trust proxy', 1)
 app.use('/api', (req, res, next) => {
   res.set('Cache-Control', 'no-store')
   res.set('X-Content-Type-Options', 'nosniff')

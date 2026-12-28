@@ -16,6 +16,7 @@ process.env.DATABASE_URL = pg.url
 process.env.ADMIN_PASSWORD = randomUUID()
 process.env.SESSION_SECRET = randomUUID()
 process.env.NODE_ENV = 'test'
+process.env.VERCEL = '1'
 const { default: app } = await import('../server/app.js')
 const server = app.listen(0, '127.0.0.1')
 await once(server, 'listening')
@@ -104,6 +105,18 @@ async function crud() {
   console.log('Auth, input validation, concurrent creation, updates and deletion passed')
 }
 try {
+  // Distinct visitors behind Vercel should have independent login quotas.
+  const quota = async ip => {
+    const response = await fetch(base+'/api/auth/login', {
+      method:'POST', headers:{'Content-Type':'application/json','X-Forwarded-For':ip,Forwarded:'for='+ip},
+      body:JSON.stringify({password:'invalid'})
+    })
+    assert.equal(response.status,401)
+    return response.headers.get('ratelimit')
+  }
+  assert.match(await quota('192.0.2.1'),/remaining=9/)
+  assert.match(await quota('192.0.2.1'),/remaining=8/)
+  assert.match(await quota('192.0.2.2'),/remaining=9/)
   const initial = await fetch(base + '/api/games')
   assert.equal(initial.headers.get('X-Catalog-Readonly'), 'true')
   assert.equal((await initial.json()).length, 12)
