@@ -11,6 +11,13 @@ import app from '../server/app.js'
 import { filterGames, fetchCatalog } from '../src/catalog.js'
 import { seedGames } from '../server/seedData.js'
 
+test('read-only catalog keeps all rules and sources without member records', () => {
+  assert.equal(seedGames.length,12)
+  assert.equal(seedGames.flatMap(game=>game.rules).length,12)
+  assert.equal(seedGames.flatMap(game=>game.sources).length,38)
+  assert.ok(seedGames.every(game=>!game.popularity && !game.members))
+})
+
 test('an empty live collection stays empty', async () => {
   const result = await fetchCatalog(seedGames, undefined, async () => Response.json([]))
   assert.deepEqual(result, { games: [], offline: false, readOnly: false, source: 'Live' })
