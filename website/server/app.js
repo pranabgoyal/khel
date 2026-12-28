@@ -5,6 +5,7 @@ import express from 'express'
 import { rateLimit } from 'express-rate-limit'
 import cookieParser from 'cookie-parser'
 import crypto from 'node:crypto'
+import { isIP } from 'node:net'
 import { postgres, canEditCatalog } from './postgres.js'
 import { mongo } from './mongoStore.js'
 import { InputError, gameId, validateGame } from './validate.js'
@@ -13,7 +14,20 @@ const app = express()
 app.disable('x-powered-by')
 // Vercel replaces X-Forwarded-For at the edge. Local Express has no proxy.
 // Use the client address for both admin and member rate limits.
-if (process.env.VERCEL === '1') app.set('trust proxy', 1)
+if (process.env.VERCEL === '1' || process.env.KHEL_PROXY_SECRET) app.set('trust proxy', 1)
+app.use('/api', (req,res,next) => {
+  const secret=process.env.KHEL_PROXY_SECRET
+  if (!secret || (req.method==='GET' && req.path==='/health')) return next()
+  const provided=Buffer.from(req.get('x-khel-proxy') || '')
+  const expected=Buffer.from(secret)
+  if (provided.length!==expected.length || !crypto.timingSafeEqual(provided,expected))
+    return res.status(403).json({error:'Use the Khel website.'})
+  // Only use the client IP sent by our authenticated edge function.
+  const ip=req.get('x-khel-client')
+  if (!isIP(ip)) return res.status(400).json({error:'Missing client address.'})
+  req.headers['x-forwarded-for']=ip
+  next()
+})
 app.use('/api', (req, res, next) => {
   res.set('Cache-Control', 'no-store')
   res.set('X-Content-Type-Options', 'nosniff')
