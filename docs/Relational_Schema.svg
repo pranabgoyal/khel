@@ -1,0 +1,457 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2850" height="1760" viewBox="0 0 2850 1760" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">
+<rect x="0" y="0" width="2850" height="1760" fill="#F6F9FA" rx="0" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="2850" height="145" fill="#152F42" rx="0" stroke="none" stroke-width="2"/>
+<text x="55" y="52" font-size="23" fill="#B9E7DD" text-anchor="start" font-weight="600" letter-spacing="3">KHEL     /     INDIAN TRADITIONAL GAMES DATABASE</text>
+<text x="52" y="114" font-size="50" fill="white" text-anchor="start" font-weight="700" >Relational schema</text>
+<text x="2796" y="67" font-size="28" fill="white" text-anchor="end" font-weight="600" >PostgreSQL     /     18 tables     /     2 schemas</text>
+<text x="2796" y="111" font-size="23" fill="#C9DCE7" text-anchor="end" font-weight="400" >14 public tables and 4 community tables</text>
+<text x="285" y="191" font-size="20" fill="#425D70" text-anchor="middle" font-weight="700" letter-spacing="2">MEMBERS</text>
+<text x="855" y="191" font-size="20" fill="#425D70" text-anchor="middle" font-weight="700" letter-spacing="2">PARTICIPATION</text>
+<text x="1425" y="191" font-size="20" fill="#425D70" text-anchor="middle" font-weight="700" letter-spacing="2">GAME CATALOG</text>
+<text x="1995" y="191" font-size="20" fill="#425D70" text-anchor="middle" font-weight="700" letter-spacing="2">CATALOG LINKS</text>
+<text x="2565" y="191" font-size="20" fill="#425D70" text-anchor="middle" font-weight="700" letter-spacing="2">REFERENCE DATA</text>
+<polyline points="570,212 570,1578" fill="none" stroke="#DBE5E8" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1140,212 1140,1578" fill="none" stroke="#DBE5E8" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1710,212 1710,1578" fill="none" stroke="#DBE5E8" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="2280,212 2280,1578" fill="none" stroke="#DBE5E8" stroke-width="1" stroke-linejoin="round"/>
+<rect x="69" y="284.5" width="432" height="157" fill="#FFFFFF" rx="12" stroke="#7893A1" stroke-width="2"/>
+<rect x="70" y="285.5" width="430" height="48" fill="#ACE5D3" rx="11" stroke="none" stroke-width="2"/>
+<rect x="70" y="317.5" width="430" height="16" fill="#ACE5D3" rx="0" stroke="none" stroke-width="2"/>
+<text x="285" y="317.5" font-size="24" fill="#152F42" text-anchor="middle" font-weight="700" >PROFILE</text>
+<text x="103" y="359.5" font-size="16" fill="#126658" text-anchor="middle" font-weight="700" >PK/FK</text>
+<text x="137" y="359.5" font-size="19" fill="#152F42" text-anchor="start" font-weight="700" >user_id</text>
+<text x="488" y="359.5" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >integer</text>
+<rect x="70" y="368.5" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="137" y="391.5" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >region</text>
+<text x="488" y="391.5" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >varchar(100)</text>
+<text x="137" y="423.5" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >preference</text>
+<text x="488" y="423.5" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >varchar(10)</text>
+<rect x="69" y="700.5" width="432" height="251" fill="#FFFFFF" rx="12" stroke="#7893A1" stroke-width="2"/>
+<rect x="70" y="701.5" width="430" height="48" fill="#C4E2FA" rx="11" stroke="none" stroke-width="2"/>
+<rect x="70" y="733.5" width="430" height="16" fill="#C4E2FA" rx="0" stroke="none" stroke-width="2"/>
+<text x="285" y="733.5" font-size="24" fill="#152F42" text-anchor="middle" font-weight="700" >APP_USER</text>
+<text x="103" y="775.5" font-size="16" fill="#126658" text-anchor="middle" font-weight="700" >PK</text>
+<text x="137" y="775.5" font-size="19" fill="#152F42" text-anchor="start" font-weight="700" >user_id</text>
+<text x="488" y="775.5" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >integer</text>
+<rect x="70" y="784.5" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="137" y="807.5" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >username</text>
+<text x="488" y="807.5" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >varchar(50)</text>
+<text x="137" y="839.5" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >email</text>
+<text x="488" y="839.5" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >varchar(255)</text>
+<rect x="70" y="848.5" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="137" y="871.5" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >password_hash</text>
+<text x="488" y="871.5" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >varchar(255)</text>
+<text x="285" y="905.5" font-size="18" fill="#126658" text-anchor="middle" font-weight="600" >Unique   username</text>
+<text x="285" y="936.5" font-size="18" fill="#126658" text-anchor="middle" font-weight="600" >Unique   email</text>
+<rect x="69" y="1298.5" width="432" height="157" fill="#FFFFFF" rx="12" stroke="#7893A1" stroke-width="2"/>
+<rect x="70" y="1299.5" width="430" height="48" fill="#ACE5D3" rx="11" stroke="none" stroke-width="2"/>
+<rect x="70" y="1331.5" width="430" height="16" fill="#ACE5D3" rx="0" stroke="none" stroke-width="2"/>
+<text x="285" y="1331.5" font-size="24" fill="#152F42" text-anchor="middle" font-weight="700" >SESSION</text>
+<text x="103" y="1373.5" font-size="16" fill="#126658" text-anchor="middle" font-weight="700" >PK</text>
+<text x="137" y="1373.5" font-size="19" fill="#152F42" text-anchor="start" font-weight="700" >token_hash</text>
+<text x="488" y="1373.5" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >text</text>
+<rect x="70" y="1382.5" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="103" y="1405.5" font-size="16" fill="#126658" text-anchor="middle" font-weight="700" >FK</text>
+<text x="137" y="1405.5" font-size="19" fill="#152F42" text-anchor="start" font-weight="700" >user_id</text>
+<text x="488" y="1405.5" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >integer</text>
+<text x="137" y="1437.5" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >expires_at</text>
+<text x="488" y="1437.5" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >timestamptz</text>
+<rect x="639" y="246.5" width="432" height="157" fill="#FFFFFF" rx="12" stroke="#7893A1" stroke-width="2"/>
+<rect x="640" y="247.5" width="430" height="48" fill="#E5D9F5" rx="11" stroke="none" stroke-width="2"/>
+<rect x="640" y="279.5" width="430" height="16" fill="#E5D9F5" rx="0" stroke="none" stroke-width="2"/>
+<text x="855" y="279.5" font-size="24" fill="#152F42" text-anchor="middle" font-weight="700" >FAVORITE</text>
+<text x="673" y="321.5" font-size="16" fill="#126658" text-anchor="middle" font-weight="700" >PK/FK</text>
+<text x="707" y="321.5" font-size="19" fill="#152F42" text-anchor="start" font-weight="700" >user_id</text>
+<text x="1058" y="321.5" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >integer</text>
+<rect x="640" y="330.5" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="673" y="353.5" font-size="16" fill="#126658" text-anchor="middle" font-weight="700" >PK/FK</text>
+<text x="707" y="353.5" font-size="19" fill="#152F42" text-anchor="start" font-weight="700" >game_id</text>
+<text x="1058" y="353.5" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >integer</text>
+<text x="707" y="385.5" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >added_at</text>
+<text x="1058" y="385.5" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >timestamp</text>
+<rect x="639" y="450.0" width="432" height="316" fill="#FFFFFF" rx="12" stroke="#7893A1" stroke-width="2"/>
+<rect x="640" y="451.0" width="430" height="48" fill="#E5D9F5" rx="11" stroke="none" stroke-width="2"/>
+<rect x="640" y="483.0" width="430" height="16" fill="#E5D9F5" rx="0" stroke="none" stroke-width="2"/>
+<text x="855" y="483.0" font-size="24" fill="#152F42" text-anchor="middle" font-weight="700" >REVIEW</text>
+<text x="673" y="525.0" font-size="16" fill="#126658" text-anchor="middle" font-weight="700" >PK</text>
+<text x="707" y="525.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="700" >review_id</text>
+<text x="1058" y="525.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >integer</text>
+<rect x="640" y="534.0" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="673" y="557.0" font-size="16" fill="#126658" text-anchor="middle" font-weight="700" >FK</text>
+<text x="707" y="557.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="700" >user_id</text>
+<text x="1058" y="557.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >integer</text>
+<text x="673" y="589.0" font-size="16" fill="#126658" text-anchor="middle" font-weight="700" >FK</text>
+<text x="707" y="589.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="700" >game_id</text>
+<text x="1058" y="589.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >integer</text>
+<rect x="640" y="598.0" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="707" y="621.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >rating</text>
+<text x="1058" y="621.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >smallint</text>
+<text x="707" y="653.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >review_text *</text>
+<text x="1058" y="653.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >text</text>
+<rect x="640" y="662.0" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="707" y="685.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >status</text>
+<text x="1058" y="685.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >varchar(10)</text>
+<text x="707" y="717.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >created_at</text>
+<text x="1058" y="717.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >timestamp</text>
+<text x="855" y="751.0" font-size="18" fill="#126658" text-anchor="middle" font-weight="600" >Unique   user_id, game_id</text>
+<rect x="639" y="815.5" width="432" height="253" fill="#FFFFFF" rx="12" stroke="#7893A1" stroke-width="2"/>
+<rect x="640" y="816.5" width="430" height="48" fill="#ACE5D3" rx="11" stroke="none" stroke-width="2"/>
+<rect x="640" y="848.5" width="430" height="16" fill="#ACE5D3" rx="0" stroke="none" stroke-width="2"/>
+<text x="855" y="848.5" font-size="24" fill="#152F42" text-anchor="middle" font-weight="700" >ACTIVITY</text>
+<text x="673" y="890.5" font-size="16" fill="#126658" text-anchor="middle" font-weight="700" >PK</text>
+<text x="707" y="890.5" font-size="19" fill="#152F42" text-anchor="start" font-weight="700" >id</text>
+<text x="1058" y="890.5" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >integer</text>
+<rect x="640" y="899.5" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="673" y="922.5" font-size="16" fill="#126658" text-anchor="middle" font-weight="700" >FK</text>
+<text x="707" y="922.5" font-size="19" fill="#152F42" text-anchor="start" font-weight="700" >user_id</text>
+<text x="1058" y="922.5" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >integer</text>
+<text x="673" y="954.5" font-size="16" fill="#126658" text-anchor="middle" font-weight="700" >FK</text>
+<text x="707" y="954.5" font-size="19" fill="#152F42" text-anchor="start" font-weight="700" >game_id *</text>
+<text x="1058" y="954.5" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >integer</text>
+<rect x="640" y="963.5" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="707" y="986.5" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >score *</text>
+<text x="1058" y="986.5" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >integer</text>
+<text x="707" y="1018.5" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >total *</text>
+<text x="1058" y="1018.5" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >integer</text>
+<rect x="640" y="1027.5" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="707" y="1050.5" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >recorded_at</text>
+<text x="1058" y="1050.5" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >timestamptz</text>
+<rect x="639" y="1155.0" width="432" height="380" fill="#FFFFFF" rx="12" stroke="#7893A1" stroke-width="2"/>
+<rect x="640" y="1156.0" width="430" height="48" fill="#ACE5D3" rx="11" stroke="none" stroke-width="2"/>
+<rect x="640" y="1188.0" width="430" height="16" fill="#ACE5D3" rx="0" stroke="none" stroke-width="2"/>
+<text x="855" y="1188.0" font-size="24" fill="#152F42" text-anchor="middle" font-weight="700" >CONTRIBUTION</text>
+<text x="673" y="1230.0" font-size="16" fill="#126658" text-anchor="middle" font-weight="700" >PK</text>
+<text x="707" y="1230.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="700" >id</text>
+<text x="1058" y="1230.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >integer</text>
+<rect x="640" y="1239.0" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="673" y="1262.0" font-size="16" fill="#126658" text-anchor="middle" font-weight="700" >FK</text>
+<text x="707" y="1262.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="700" >user_id</text>
+<text x="1058" y="1262.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >integer</text>
+<text x="673" y="1294.0" font-size="16" fill="#126658" text-anchor="middle" font-weight="700" >FK</text>
+<text x="707" y="1294.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="700" >game_id</text>
+<text x="1058" y="1294.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >integer</text>
+<rect x="640" y="1303.0" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="707" y="1326.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >region</text>
+<text x="1058" y="1326.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >varchar(100)</text>
+<text x="707" y="1358.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >kind</text>
+<text x="1058" y="1358.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >varchar(32)</text>
+<rect x="640" y="1367.0" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="707" y="1390.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >story</text>
+<text x="1058" y="1390.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >varchar(1600)</text>
+<text x="707" y="1422.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >reference</text>
+<text x="1058" y="1422.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >varchar(500)</text>
+<rect x="640" y="1431.0" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="707" y="1454.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >status</text>
+<text x="1058" y="1454.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >varchar(12)</text>
+<text x="707" y="1486.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >submitted_at</text>
+<text x="1058" y="1486.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >timestamptz</text>
+<text x="855" y="1520.0" font-size="16" fill="#126658" text-anchor="middle" font-weight="600" >Unique   user_id, game_id, kind, region, story</text>
+<rect x="1209" y="253.0" width="432" height="220" fill="#FFFFFF" rx="12" stroke="#7893A1" stroke-width="2"/>
+<rect x="1210" y="254.0" width="430" height="48" fill="#C4E2FA" rx="11" stroke="none" stroke-width="2"/>
+<rect x="1210" y="286.0" width="430" height="16" fill="#C4E2FA" rx="0" stroke="none" stroke-width="2"/>
+<text x="1425" y="286.0" font-size="24" fill="#152F42" text-anchor="middle" font-weight="700" >GAME_ALIAS</text>
+<text x="1243" y="328.0" font-size="16" fill="#126658" text-anchor="middle" font-weight="700" >PK</text>
+<text x="1277" y="328.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="700" >alias_id</text>
+<text x="1628" y="328.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >integer</text>
+<rect x="1210" y="337.0" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="1243" y="360.0" font-size="16" fill="#126658" text-anchor="middle" font-weight="700" >FK</text>
+<text x="1277" y="360.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="700" >game_id</text>
+<text x="1628" y="360.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >integer</text>
+<text x="1277" y="392.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >alias_name</text>
+<text x="1628" y="392.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >varchar(100)</text>
+<rect x="1210" y="401.0" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="1277" y="424.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >language *</text>
+<text x="1628" y="424.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >varchar(60)</text>
+<text x="1425" y="458.0" font-size="18" fill="#126658" text-anchor="middle" font-weight="600" >Unique   game_id, alias_name</text>
+<rect x="1209" y="572.0" width="432" height="508" fill="#FFFFFF" rx="12" stroke="#7893A1" stroke-width="2"/>
+<rect x="1210" y="573.0" width="430" height="48" fill="#FFDB81" rx="11" stroke="none" stroke-width="2"/>
+<rect x="1210" y="605.0" width="430" height="16" fill="#FFDB81" rx="0" stroke="none" stroke-width="2"/>
+<text x="1425" y="605.0" font-size="24" fill="#152F42" text-anchor="middle" font-weight="700" >GAME</text>
+<text x="1243" y="647.0" font-size="16" fill="#126658" text-anchor="middle" font-weight="700" >PK</text>
+<text x="1277" y="647.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="700" >game_id</text>
+<text x="1628" y="647.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >integer</text>
+<rect x="1210" y="656.0" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="1277" y="679.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >game_name</text>
+<text x="1628" y="679.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >varchar(100)</text>
+<text x="1277" y="711.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >description</text>
+<text x="1628" y="711.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >text</text>
+<rect x="1210" y="720.0" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="1277" y="743.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >origin_period *</text>
+<text x="1628" y="743.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >varchar(255)</text>
+<text x="1277" y="775.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >environment</text>
+<text x="1628" y="775.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >varchar(10)</text>
+<rect x="1210" y="784.0" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="1277" y="807.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >min_players *</text>
+<text x="1628" y="807.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >smallint</text>
+<text x="1277" y="839.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >duration_minutes *</text>
+<text x="1628" y="839.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >smallint</text>
+<rect x="1210" y="848.0" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="1277" y="871.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >created_at</text>
+<text x="1628" y="871.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >timestamp</text>
+<text x="1277" y="903.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >native_name *</text>
+<text x="1628" y="903.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >varchar(100)</text>
+<rect x="1210" y="912.0" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="1277" y="935.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >artwork_key *</text>
+<text x="1628" y="935.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >varchar(64)</text>
+<text x="1277" y="967.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >accent_color *</text>
+<text x="1628" y="967.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >varchar(7)</text>
+<rect x="1210" y="976.0" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="1277" y="999.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >player_label *</text>
+<text x="1628" y="999.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >varchar(80)</text>
+<text x="1277" y="1031.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >display_category *</text>
+<text x="1628" y="1031.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >varchar(60)</text>
+<text x="1425" y="1065.0" font-size="18" fill="#126658" text-anchor="middle" font-weight="600" >Unique   game_name</text>
+<rect x="1209" y="1203.0" width="432" height="348" fill="#FFFFFF" rx="12" stroke="#7893A1" stroke-width="2"/>
+<rect x="1210" y="1204.0" width="430" height="48" fill="#C4E2FA" rx="11" stroke="none" stroke-width="2"/>
+<rect x="1210" y="1236.0" width="430" height="16" fill="#C4E2FA" rx="0" stroke="none" stroke-width="2"/>
+<text x="1425" y="1236.0" font-size="24" fill="#152F42" text-anchor="middle" font-weight="700" >RULESET</text>
+<text x="1243" y="1278.0" font-size="16" fill="#126658" text-anchor="middle" font-weight="700" >PK</text>
+<text x="1277" y="1278.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="700" >ruleset_id</text>
+<text x="1628" y="1278.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >integer</text>
+<rect x="1210" y="1287.0" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="1243" y="1310.0" font-size="16" fill="#126658" text-anchor="middle" font-weight="700" >FK</text>
+<text x="1277" y="1310.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="700" >game_id</text>
+<text x="1628" y="1310.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >integer</text>
+<text x="1277" y="1342.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >ruleset_name</text>
+<text x="1628" y="1342.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >varchar(150)</text>
+<rect x="1210" y="1351.0" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="1277" y="1374.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >setup_instructions</text>
+<text x="1628" y="1374.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >text</text>
+<text x="1277" y="1406.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >winning_condition</text>
+<text x="1628" y="1406.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >text</text>
+<rect x="1210" y="1415.0" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="1277" y="1438.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >min_players *</text>
+<text x="1628" y="1438.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >smallint</text>
+<text x="1277" y="1470.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >max_players *</text>
+<text x="1628" y="1470.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >smallint</text>
+<rect x="1210" y="1479.0" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="1277" y="1502.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >is_verified</text>
+<text x="1628" y="1502.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >boolean</text>
+<text x="1425" y="1536.0" font-size="18" fill="#126658" text-anchor="middle" font-weight="600" >Unique   game_id, ruleset_name</text>
+<rect x="1779" y="262.5" width="432" height="125" fill="#FFFFFF" rx="12" stroke="#7893A1" stroke-width="2"/>
+<rect x="1780" y="263.5" width="430" height="48" fill="#E5D9F5" rx="11" stroke="none" stroke-width="2"/>
+<rect x="1780" y="295.5" width="430" height="16" fill="#E5D9F5" rx="0" stroke="none" stroke-width="2"/>
+<text x="1995" y="295.5" font-size="24" fill="#152F42" text-anchor="middle" font-weight="700" >GAME_CATEGORY</text>
+<text x="1813" y="337.5" font-size="16" fill="#126658" text-anchor="middle" font-weight="700" >PK/FK</text>
+<text x="1847" y="337.5" font-size="19" fill="#152F42" text-anchor="start" font-weight="700" >game_id</text>
+<text x="2198" y="337.5" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >integer</text>
+<rect x="1780" y="346.5" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="1813" y="369.5" font-size="16" fill="#126658" text-anchor="middle" font-weight="700" >PK/FK</text>
+<text x="1847" y="369.5" font-size="19" fill="#152F42" text-anchor="start" font-weight="700" >category_id</text>
+<text x="2198" y="369.5" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >integer</text>
+<rect x="1779" y="513.5" width="432" height="189" fill="#FFFFFF" rx="12" stroke="#7893A1" stroke-width="2"/>
+<rect x="1780" y="514.5" width="430" height="48" fill="#E5D9F5" rx="11" stroke="none" stroke-width="2"/>
+<rect x="1780" y="546.5" width="430" height="16" fill="#E5D9F5" rx="0" stroke="none" stroke-width="2"/>
+<text x="1995" y="546.5" font-size="24" fill="#152F42" text-anchor="middle" font-weight="700" >GAME_REGION</text>
+<text x="1813" y="588.5" font-size="16" fill="#126658" text-anchor="middle" font-weight="700" >PK/FK</text>
+<text x="1847" y="588.5" font-size="19" fill="#152F42" text-anchor="start" font-weight="700" >game_id</text>
+<text x="2198" y="588.5" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >integer</text>
+<rect x="1780" y="597.5" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="1813" y="620.5" font-size="16" fill="#126658" text-anchor="middle" font-weight="700" >PK/FK</text>
+<text x="1847" y="620.5" font-size="19" fill="#152F42" text-anchor="start" font-weight="700" >region_id</text>
+<text x="2198" y="620.5" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >integer</text>
+<text x="1847" y="652.5" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >association_type</text>
+<text x="2198" y="652.5" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >varchar(100)</text>
+<rect x="1780" y="661.5" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="1847" y="684.5" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >cultural_notes *</text>
+<text x="2198" y="684.5" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >text</text>
+<rect x="1779" y="831.5" width="432" height="221" fill="#FFFFFF" rx="12" stroke="#7893A1" stroke-width="2"/>
+<rect x="1780" y="832.5" width="430" height="48" fill="#E5D9F5" rx="11" stroke="none" stroke-width="2"/>
+<rect x="1780" y="864.5" width="430" height="16" fill="#E5D9F5" rx="0" stroke="none" stroke-width="2"/>
+<text x="1995" y="864.5" font-size="24" fill="#152F42" text-anchor="middle" font-weight="700" >GAME_EQUIPMENT</text>
+<text x="1813" y="906.5" font-size="16" fill="#126658" text-anchor="middle" font-weight="700" >PK/FK</text>
+<text x="1847" y="906.5" font-size="19" fill="#152F42" text-anchor="start" font-weight="700" >game_id</text>
+<text x="2198" y="906.5" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >integer</text>
+<rect x="1780" y="915.5" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="1813" y="938.5" font-size="16" fill="#126658" text-anchor="middle" font-weight="700" >PK/FK</text>
+<text x="1847" y="938.5" font-size="19" fill="#152F42" text-anchor="start" font-weight="700" >equipment_id</text>
+<text x="2198" y="938.5" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >integer</text>
+<text x="1847" y="970.5" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >quantity</text>
+<text x="2198" y="970.5" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >smallint</text>
+<rect x="1780" y="979.5" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="1847" y="1002.5" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >is_mandatory</text>
+<text x="2198" y="1002.5" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >boolean</text>
+<text x="1847" y="1034.5" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >notes *</text>
+<text x="2198" y="1034.5" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >text</text>
+<rect x="1779" y="1266.5" width="432" height="157" fill="#FFFFFF" rx="12" stroke="#7893A1" stroke-width="2"/>
+<rect x="1780" y="1267.5" width="430" height="48" fill="#E5D9F5" rx="11" stroke="none" stroke-width="2"/>
+<rect x="1780" y="1299.5" width="430" height="16" fill="#E5D9F5" rx="0" stroke="none" stroke-width="2"/>
+<text x="1995" y="1299.5" font-size="24" fill="#152F42" text-anchor="middle" font-weight="700" >GAME_SOURCE</text>
+<text x="1813" y="1341.5" font-size="16" fill="#126658" text-anchor="middle" font-weight="700" >PK/FK</text>
+<text x="1847" y="1341.5" font-size="19" fill="#152F42" text-anchor="start" font-weight="700" >game_id</text>
+<text x="2198" y="1341.5" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >integer</text>
+<rect x="1780" y="1350.5" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="1813" y="1373.5" font-size="16" fill="#126658" text-anchor="middle" font-weight="700" >PK/FK</text>
+<text x="1847" y="1373.5" font-size="19" fill="#152F42" text-anchor="start" font-weight="700" >source_id</text>
+<text x="2198" y="1373.5" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >integer</text>
+<text x="1847" y="1405.5" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >supporting_information</text>
+<text x="2198" y="1405.5" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >text</text>
+<rect x="2349" y="231.0" width="432" height="188" fill="#FFFFFF" rx="12" stroke="#7893A1" stroke-width="2"/>
+<rect x="2350" y="232.0" width="430" height="48" fill="#DAEAC2" rx="11" stroke="none" stroke-width="2"/>
+<rect x="2350" y="264.0" width="430" height="16" fill="#DAEAC2" rx="0" stroke="none" stroke-width="2"/>
+<text x="2565" y="264.0" font-size="24" fill="#152F42" text-anchor="middle" font-weight="700" >CATEGORY</text>
+<text x="2383" y="306.0" font-size="16" fill="#126658" text-anchor="middle" font-weight="700" >PK</text>
+<text x="2417" y="306.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="700" >category_id</text>
+<text x="2768" y="306.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >integer</text>
+<rect x="2350" y="315.0" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="2417" y="338.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >category_name</text>
+<text x="2768" y="338.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >varchar(60)</text>
+<text x="2417" y="370.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >description *</text>
+<text x="2768" y="370.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >text</text>
+<text x="2565" y="404.0" font-size="18" fill="#126658" text-anchor="middle" font-weight="600" >Unique   category_name</text>
+<rect x="2349" y="498.0" width="432" height="220" fill="#FFFFFF" rx="12" stroke="#7893A1" stroke-width="2"/>
+<rect x="2350" y="499.0" width="430" height="48" fill="#DAEAC2" rx="11" stroke="none" stroke-width="2"/>
+<rect x="2350" y="531.0" width="430" height="16" fill="#DAEAC2" rx="0" stroke="none" stroke-width="2"/>
+<text x="2565" y="531.0" font-size="24" fill="#152F42" text-anchor="middle" font-weight="700" >REGION</text>
+<text x="2383" y="573.0" font-size="16" fill="#126658" text-anchor="middle" font-weight="700" >PK</text>
+<text x="2417" y="573.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="700" >region_id</text>
+<text x="2768" y="573.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >integer</text>
+<rect x="2350" y="582.0" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="2417" y="605.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >region_name</text>
+<text x="2768" y="605.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >varchar(100)</text>
+<text x="2417" y="637.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >region_type</text>
+<text x="2768" y="637.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >varchar(20)</text>
+<rect x="2350" y="646.0" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="2417" y="669.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >country</text>
+<text x="2768" y="669.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >varchar(60)</text>
+<text x="2565" y="703.0" font-size="18" fill="#126658" text-anchor="middle" font-weight="600" >Unique   region_name</text>
+<rect x="2349" y="832.0" width="432" height="220" fill="#FFFFFF" rx="12" stroke="#7893A1" stroke-width="2"/>
+<rect x="2350" y="833.0" width="430" height="48" fill="#DAEAC2" rx="11" stroke="none" stroke-width="2"/>
+<rect x="2350" y="865.0" width="430" height="16" fill="#DAEAC2" rx="0" stroke="none" stroke-width="2"/>
+<text x="2565" y="865.0" font-size="24" fill="#152F42" text-anchor="middle" font-weight="700" >EQUIPMENT</text>
+<text x="2383" y="907.0" font-size="16" fill="#126658" text-anchor="middle" font-weight="700" >PK</text>
+<text x="2417" y="907.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="700" >equipment_id</text>
+<text x="2768" y="907.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >integer</text>
+<rect x="2350" y="916.0" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="2417" y="939.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >equipment_name</text>
+<text x="2768" y="939.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >varchar(100)</text>
+<text x="2417" y="971.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >description *</text>
+<text x="2768" y="971.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >text</text>
+<rect x="2350" y="980.0" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="2417" y="1003.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >material *</text>
+<text x="2768" y="1003.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >varchar(150)</text>
+<text x="2565" y="1037.0" font-size="18" fill="#126658" text-anchor="middle" font-weight="600" >Unique   equipment_name</text>
+<rect x="2349" y="1219.0" width="432" height="252" fill="#FFFFFF" rx="12" stroke="#7893A1" stroke-width="2"/>
+<rect x="2350" y="1220.0" width="430" height="48" fill="#DAEAC2" rx="11" stroke="none" stroke-width="2"/>
+<rect x="2350" y="1252.0" width="430" height="16" fill="#DAEAC2" rx="0" stroke="none" stroke-width="2"/>
+<text x="2565" y="1252.0" font-size="24" fill="#152F42" text-anchor="middle" font-weight="700" >SOURCE</text>
+<text x="2383" y="1294.0" font-size="16" fill="#126658" text-anchor="middle" font-weight="700" >PK</text>
+<text x="2417" y="1294.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="700" >source_id</text>
+<text x="2768" y="1294.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >integer</text>
+<rect x="2350" y="1303.0" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="2417" y="1326.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >title</text>
+<text x="2768" y="1326.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >varchar(255)</text>
+<text x="2417" y="1358.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >publisher *</text>
+<text x="2768" y="1358.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >varchar(255)</text>
+<rect x="2350" y="1367.0" width="430" height="32" fill="#F0F5F7" rx="0" stroke="none" stroke-width="2"/>
+<text x="2417" y="1390.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >source_url *</text>
+<text x="2768" y="1390.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >varchar(500)</text>
+<text x="2417" y="1422.0" font-size="19" fill="#152F42" text-anchor="start" font-weight="400" >accessed_on *</text>
+<text x="2768" y="1422.0" font-size="18" fill="#425D70" text-anchor="end" font-weight="400" >date</text>
+<text x="2565" y="1456.0" font-size="18" fill="#126658" text-anchor="middle" font-weight="600" >Unique   source_url</text>
+<polyline points="285,700.5 285,441.5" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<rect x="259" y="666.5" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="285" y="687.5" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >1</text>
+<rect x="259" y="447.5" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="285" y="468.5" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >0..1</text>
+<polyline points="285,951.5 285,1298.5" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<rect x="259" y="957.5" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="285" y="978.5" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >1</text>
+<rect x="259" y="1264.5" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="285" y="1285.5" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >0..N</text>
+<polyline points="1425,572.0 1425,473.0" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<rect x="1399" y="538.0" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="1425" y="559.0" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >1</text>
+<rect x="1399" y="479.0" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="1425" y="500.0" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >0..N</text>
+<polyline points="1425,1080.0 1425,1203.0" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<rect x="1399" y="1086.0" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="1425" y="1107.0" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >1</text>
+<rect x="1399" y="1169.0" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="1425" y="1190.0" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >0..N</text>
+<polyline points="501,767 558,767 558,325 639,325" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<rect x="504" y="738" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="530" y="759" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >1</text>
+<rect x="583" y="296" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="609" y="317" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >0..N</text>
+<polyline points="1209,751 1152,751 1152,325 1071,325" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<rect x="1154" y="722" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="1180" y="743" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >1</text>
+<rect x="1075" y="296" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="1101" y="317" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >0..N</text>
+<polyline points="1641,751 1698,751 1698,325 1779,325" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<rect x="1644" y="722" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="1670" y="743" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >1</text>
+<rect x="1723" y="296" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="1749" y="317" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >0..N</text>
+<polyline points="2349,325 2292,325 2292,325 2211,325" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<rect x="2294" y="296" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="2320" y="317" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >1</text>
+<rect x="2215" y="296" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="2241" y="317" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >0..N</text>
+<polyline points="501,807 578,807 578,608 639,608" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<rect x="504" y="778" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="530" y="799" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >1</text>
+<rect x="583" y="579" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="609" y="600" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >0..N</text>
+<polyline points="1209,801 1132,801 1132,608 1071,608" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<rect x="1154" y="772" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="1180" y="793" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >1</text>
+<rect x="1075" y="579" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="1101" y="600" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >0..N</text>
+<polyline points="1641,801 1718,801 1718,608 1779,608" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<rect x="1644" y="772" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="1670" y="793" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >1</text>
+<rect x="1723" y="579" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="1749" y="600" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >0..N</text>
+<polyline points="2349,608 2272,608 2272,608 2211,608" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<rect x="2294" y="579" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="2320" y="600" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >1</text>
+<rect x="2215" y="579" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="2241" y="600" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >0..N</text>
+<polyline points="501,845 578,845 578,942 639,942" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<rect x="504" y="816" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="530" y="837" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >1</text>
+<rect x="583" y="913" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="609" y="934" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >0..N</text>
+<polyline points="1209,851 1132,851 1132,942 1071,942" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<rect x="1154" y="822" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="1180" y="843" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >0..1</text>
+<rect x="1075" y="913" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="1101" y="934" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >0..N</text>
+<polyline points="1641,851 1718,851 1718,942 1779,942" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<rect x="1644" y="822" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="1670" y="843" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >1</text>
+<rect x="1723" y="913" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="1749" y="934" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >0..N</text>
+<polyline points="2349,942 2272,942 2272,942 2211,942" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<rect x="2294" y="913" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="2320" y="934" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >1</text>
+<rect x="2215" y="913" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="2241" y="934" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >0..N</text>
+<polyline points="501,885 558,885 558,1345 639,1345" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<rect x="504" y="856" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="530" y="877" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >1</text>
+<rect x="583" y="1316" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="609" y="1337" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >0..N</text>
+<polyline points="1209,901 1152,901 1152,1345 1071,1345" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<rect x="1154" y="872" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="1180" y="893" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >1</text>
+<rect x="1075" y="1316" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="1101" y="1337" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >0..N</text>
+<polyline points="1641,901 1698,901 1698,1345 1779,1345" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<rect x="1644" y="872" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="1670" y="893" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >1</text>
+<rect x="1723" y="1316" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="1749" y="1337" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >0..N</text>
+<polyline points="2349,1345 2292,1345 2292,1345 2211,1345" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<rect x="2294" y="1316" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="2320" y="1337" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >1</text>
+<rect x="2215" y="1316" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="2241" y="1337" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >0..N</text>
+<rect x="46" y="1605" width="2758" height="120" fill="#E6EEF2" rx="12" stroke="none" stroke-width="2"/>
+<text x="75" y="1652" font-size="25" fill="#152F42" text-anchor="start" font-weight="600" >PK   Primary key       FK   Foreign key       *   Nullable field       1   Exactly one       0..1   Zero or one       0..N   Zero or many</text>
+<text x="75" y="1697" font-size="23" fill="#425D70" text-anchor="start" font-weight="400" >Each line connects a parent to its dependent table. Multiple PK fields form a single composite key. The workbook lists all 20 foreign keys and their delete rules.</text>
+<rect x="2380" y="1628" width="32" height="32" fill="#ACE5D3" rx="5" stroke="none" stroke-width="2"/>
+<text x="2430" y="1653" font-size="23" fill="#152F42" text-anchor="start" font-weight="600" >community schema</text>
+</svg>

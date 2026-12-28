@@ -1,0 +1,261 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2850" height="1760" viewBox="0 0 2850 1760" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">
+<rect x="0" y="0" width="2850" height="1760" fill="#F6F9FA" rx="0" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="2850" height="145" fill="#152F42" rx="0" stroke="none" stroke-width="2"/>
+<text x="55" y="52" font-size="23" fill="#B9E7DD" text-anchor="start" font-weight="600" letter-spacing="3">KHEL     /     INDIAN TRADITIONAL GAMES DATABASE</text>
+<text x="52" y="114" font-size="50" fill="white" text-anchor="start" font-weight="700" >Entity–relationship diagram</text>
+<text x="2796" y="67" font-size="28" fill="white" text-anchor="end" font-weight="600" >PostgreSQL     /     18 tables     /     2 schemas</text>
+<text x="2796" y="111" font-size="23" fill="#C9DCE7" text-anchor="end" font-weight="400" >14 public tables and 4 community tables</text>
+<text x="285" y="191" font-size="20" fill="#425D70" text-anchor="middle" font-weight="700" letter-spacing="2">MEMBERS</text>
+<text x="855" y="191" font-size="20" fill="#425D70" text-anchor="middle" font-weight="700" letter-spacing="2">PARTICIPATION</text>
+<text x="1425" y="191" font-size="20" fill="#425D70" text-anchor="middle" font-weight="700" letter-spacing="2">GAME CATALOG</text>
+<text x="1995" y="191" font-size="20" fill="#425D70" text-anchor="middle" font-weight="700" letter-spacing="2">CATALOG LINKS</text>
+<text x="2565" y="191" font-size="20" fill="#425D70" text-anchor="middle" font-weight="700" letter-spacing="2">REFERENCE DATA</text>
+<polyline points="570,212 570,1578" fill="none" stroke="#DBE5E8" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1140,212 1140,1578" fill="none" stroke="#DBE5E8" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1710,212 1710,1578" fill="none" stroke="#DBE5E8" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="2280,212 2280,1578" fill="none" stroke="#DBE5E8" stroke-width="1" stroke-linejoin="round"/>
+<rect x="69" y="272.0" width="432" height="152" fill="#FFFFFF" rx="12" stroke="#7893A1" stroke-width="2"/>
+<rect x="70" y="273.0" width="430" height="48" fill="#ACE5D3" rx="11" stroke="none" stroke-width="2"/>
+<rect x="70" y="305.0" width="430" height="16" fill="#ACE5D3" rx="0" stroke="none" stroke-width="2"/>
+<text x="285" y="305.0" font-size="24" fill="#152F42" text-anchor="middle" font-weight="700" >PROFILE</text>
+<text x="285" y="348.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="700" text-decoration="underline">user_id</text>
+<text x="285" y="380.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >region</text>
+<text x="285" y="412.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >preference</text>
+<rect x="69" y="723.0" width="432" height="184" fill="#FFFFFF" rx="12" stroke="#7893A1" stroke-width="2"/>
+<rect x="70" y="724.0" width="430" height="48" fill="#C4E2FA" rx="11" stroke="none" stroke-width="2"/>
+<rect x="70" y="756.0" width="430" height="16" fill="#C4E2FA" rx="0" stroke="none" stroke-width="2"/>
+<text x="285" y="756.0" font-size="24" fill="#152F42" text-anchor="middle" font-weight="700" >APP_USER</text>
+<text x="285" y="799.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="700" text-decoration="underline">user_id</text>
+<text x="285" y="831.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >username</text>
+<text x="285" y="863.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >email</text>
+<text x="285" y="895.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >password_hash</text>
+<rect x="69" y="1265.0" width="432" height="120" fill="#FFFFFF" rx="12" stroke="#7893A1" stroke-width="2"/>
+<rect x="70" y="1266.0" width="430" height="48" fill="#ACE5D3" rx="11" stroke="none" stroke-width="2"/>
+<rect x="70" y="1298.0" width="430" height="16" fill="#ACE5D3" rx="0" stroke="none" stroke-width="2"/>
+<text x="285" y="1298.0" font-size="24" fill="#152F42" text-anchor="middle" font-weight="700" >SESSION</text>
+<text x="285" y="1341.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="700" text-decoration="underline">token_hash</text>
+<text x="285" y="1373.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >expires_at</text>
+<polygon points="661,280 855,227 1049,280 855,333" fill="#E5D9F5" stroke="#537083" stroke-width="2"/>
+<text x="855" y="287" font-size="20" fill="#152F42" text-anchor="middle" font-weight="700" >FAVORITE</text>
+<polyline points="855,331 855,355" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="855" cy="355" rx="150" ry="16" fill="#FFFFFF" stroke="#98AEB9" stroke-width="1.5"/>
+<text x="855" y="361" font-size="19" fill="#152F42" text-anchor="middle" font-weight="400" >added_at</text>
+<polygon points="661,510 855,457 1049,510 855,563" fill="#E5D9F5" stroke="#537083" stroke-width="2"/>
+<text x="855" y="517" font-size="20" fill="#152F42" text-anchor="middle" font-weight="700" >REVIEW</text>
+<polyline points="855,561 855,585" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="855" cy="585" rx="150" ry="16" fill="#FFFFFF" stroke="#98AEB9" stroke-width="1.5"/>
+<text x="855" y="591" font-size="19" fill="#152F42" text-anchor="middle" font-weight="600" text-decoration="underline">review_id</text>
+<polyline points="855,594 855,618" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="855" cy="618" rx="150" ry="16" fill="#FFFFFF" stroke="#98AEB9" stroke-width="1.5"/>
+<text x="855" y="624" font-size="19" fill="#152F42" text-anchor="middle" font-weight="400" >rating</text>
+<polyline points="855,627 855,651" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="855" cy="651" rx="150" ry="16" fill="#FFFFFF" stroke="#98AEB9" stroke-width="1.5"/>
+<text x="855" y="657" font-size="19" fill="#152F42" text-anchor="middle" font-weight="400" >review_text</text>
+<polyline points="855,660 855,684" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="855" cy="684" rx="150" ry="16" fill="#FFFFFF" stroke="#98AEB9" stroke-width="1.5"/>
+<text x="855" y="690" font-size="19" fill="#152F42" text-anchor="middle" font-weight="400" >status</text>
+<polyline points="855,693 855,717" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="855" cy="717" rx="150" ry="16" fill="#FFFFFF" stroke="#98AEB9" stroke-width="1.5"/>
+<text x="855" y="723" font-size="19" fill="#152F42" text-anchor="middle" font-weight="400" >created_at</text>
+<rect x="639" y="817.0" width="432" height="184" fill="#FFFFFF" rx="12" stroke="#7893A1" stroke-width="2"/>
+<rect x="640" y="818.0" width="430" height="48" fill="#ACE5D3" rx="11" stroke="none" stroke-width="2"/>
+<rect x="640" y="850.0" width="430" height="16" fill="#ACE5D3" rx="0" stroke="none" stroke-width="2"/>
+<text x="855" y="850.0" font-size="24" fill="#152F42" text-anchor="middle" font-weight="700" >ACTIVITY</text>
+<text x="855" y="893.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="700" text-decoration="underline">id</text>
+<text x="855" y="925.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >score</text>
+<text x="855" y="957.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >total</text>
+<text x="855" y="989.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >recorded_at</text>
+<rect x="639" y="1170.0" width="432" height="280" fill="#FFFFFF" rx="12" stroke="#7893A1" stroke-width="2"/>
+<rect x="640" y="1171.0" width="430" height="48" fill="#ACE5D3" rx="11" stroke="none" stroke-width="2"/>
+<rect x="640" y="1203.0" width="430" height="16" fill="#ACE5D3" rx="0" stroke="none" stroke-width="2"/>
+<text x="855" y="1203.0" font-size="24" fill="#152F42" text-anchor="middle" font-weight="700" >CONTRIBUTION</text>
+<text x="855" y="1246.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="700" text-decoration="underline">id</text>
+<text x="855" y="1278.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >region</text>
+<text x="855" y="1310.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >kind</text>
+<text x="855" y="1342.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >story</text>
+<text x="855" y="1374.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >reference</text>
+<text x="855" y="1406.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >status</text>
+<text x="855" y="1438.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >submitted_at</text>
+<rect x="1209" y="272.0" width="432" height="152" fill="#FFFFFF" rx="12" stroke="#7893A1" stroke-width="2"/>
+<rect x="1210" y="273.0" width="430" height="48" fill="#C4E2FA" rx="11" stroke="none" stroke-width="2"/>
+<rect x="1210" y="305.0" width="430" height="16" fill="#C4E2FA" rx="0" stroke="none" stroke-width="2"/>
+<text x="1425" y="305.0" font-size="24" fill="#152F42" text-anchor="middle" font-weight="700" >GAME_ALIAS</text>
+<text x="1425" y="348.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="700" text-decoration="underline">alias_id</text>
+<text x="1425" y="380.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >alias_name</text>
+<text x="1425" y="412.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >language</text>
+<rect x="1209" y="579.0" width="432" height="472" fill="#FFFFFF" rx="12" stroke="#7893A1" stroke-width="2"/>
+<rect x="1210" y="580.0" width="430" height="48" fill="#FFDB81" rx="11" stroke="none" stroke-width="2"/>
+<rect x="1210" y="612.0" width="430" height="16" fill="#FFDB81" rx="0" stroke="none" stroke-width="2"/>
+<text x="1425" y="612.0" font-size="24" fill="#152F42" text-anchor="middle" font-weight="700" >GAME</text>
+<text x="1425" y="655.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="700" text-decoration="underline">game_id</text>
+<text x="1425" y="687.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >game_name</text>
+<text x="1425" y="719.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >description</text>
+<text x="1425" y="751.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >origin_period</text>
+<text x="1425" y="783.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >environment</text>
+<text x="1425" y="815.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >min_players</text>
+<text x="1425" y="847.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >duration_minutes</text>
+<text x="1425" y="879.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >created_at</text>
+<text x="1425" y="911.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >native_name</text>
+<text x="1425" y="943.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >artwork_key</text>
+<text x="1425" y="975.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >accent_color</text>
+<text x="1425" y="1007.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >player_label</text>
+<text x="1425" y="1039.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >display_category</text>
+<rect x="1209" y="1185.0" width="432" height="280" fill="#FFFFFF" rx="12" stroke="#7893A1" stroke-width="2"/>
+<rect x="1210" y="1186.0" width="430" height="48" fill="#C4E2FA" rx="11" stroke="none" stroke-width="2"/>
+<rect x="1210" y="1218.0" width="430" height="16" fill="#C4E2FA" rx="0" stroke="none" stroke-width="2"/>
+<text x="1425" y="1218.0" font-size="24" fill="#152F42" text-anchor="middle" font-weight="700" >RULESET</text>
+<text x="1425" y="1261.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="700" text-decoration="underline">ruleset_id</text>
+<text x="1425" y="1293.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >ruleset_name</text>
+<text x="1425" y="1325.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >setup_instructions</text>
+<text x="1425" y="1357.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >winning_condition</text>
+<text x="1425" y="1389.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >min_players</text>
+<text x="1425" y="1421.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >max_players</text>
+<text x="1425" y="1453.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >is_verified</text>
+<polygon points="1801,300 1995,247 2189,300 1995,353" fill="#E5D9F5" stroke="#537083" stroke-width="2"/>
+<text x="1995" y="307" font-size="20" fill="#152F42" text-anchor="middle" font-weight="700" >GAME_CATEGORY</text>
+<polygon points="1801,598 1995,545 2189,598 1995,651" fill="#E5D9F5" stroke="#537083" stroke-width="2"/>
+<text x="1995" y="605" font-size="20" fill="#152F42" text-anchor="middle" font-weight="700" >GAME_REGION</text>
+<polyline points="1995,649 1995,673" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="1995" cy="673" rx="150" ry="16" fill="#FFFFFF" stroke="#98AEB9" stroke-width="1.5"/>
+<text x="1995" y="679" font-size="19" fill="#152F42" text-anchor="middle" font-weight="400" >association_type</text>
+<polyline points="1995,682 1995,706" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="1995" cy="706" rx="150" ry="16" fill="#FFFFFF" stroke="#98AEB9" stroke-width="1.5"/>
+<text x="1995" y="712" font-size="19" fill="#152F42" text-anchor="middle" font-weight="400" >cultural_notes</text>
+<polygon points="1801,935 1995,882 2189,935 1995,988" fill="#E5D9F5" stroke="#537083" stroke-width="2"/>
+<text x="1995" y="942" font-size="20" fill="#152F42" text-anchor="middle" font-weight="700" >GAME_EQUIPMENT</text>
+<polyline points="1995,986 1995,1010" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="1995" cy="1010" rx="150" ry="16" fill="#FFFFFF" stroke="#98AEB9" stroke-width="1.5"/>
+<text x="1995" y="1016" font-size="19" fill="#152F42" text-anchor="middle" font-weight="400" >quantity</text>
+<polyline points="1995,1019 1995,1043" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="1995" cy="1043" rx="150" ry="16" fill="#FFFFFF" stroke="#98AEB9" stroke-width="1.5"/>
+<text x="1995" y="1049" font-size="19" fill="#152F42" text-anchor="middle" font-weight="400" >is_mandatory</text>
+<polyline points="1995,1052 1995,1076" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="1995" cy="1076" rx="150" ry="16" fill="#FFFFFF" stroke="#98AEB9" stroke-width="1.5"/>
+<text x="1995" y="1082" font-size="19" fill="#152F42" text-anchor="middle" font-weight="400" >notes</text>
+<polygon points="1801,1320 1995,1267 2189,1320 1995,1373" fill="#E5D9F5" stroke="#537083" stroke-width="2"/>
+<text x="1995" y="1327" font-size="20" fill="#152F42" text-anchor="middle" font-weight="700" >GAME_SOURCE</text>
+<polyline points="1995,1371 1995,1395" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="1995" cy="1395" rx="150" ry="16" fill="#FFFFFF" stroke="#98AEB9" stroke-width="1.5"/>
+<text x="1995" y="1401" font-size="19" fill="#152F42" text-anchor="middle" font-weight="400" >supporting_information</text>
+<rect x="2349" y="224.0" width="432" height="152" fill="#FFFFFF" rx="12" stroke="#7893A1" stroke-width="2"/>
+<rect x="2350" y="225.0" width="430" height="48" fill="#DAEAC2" rx="11" stroke="none" stroke-width="2"/>
+<rect x="2350" y="257.0" width="430" height="16" fill="#DAEAC2" rx="0" stroke="none" stroke-width="2"/>
+<text x="2565" y="257.0" font-size="24" fill="#152F42" text-anchor="middle" font-weight="700" >CATEGORY</text>
+<text x="2565" y="300.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="700" text-decoration="underline">category_id</text>
+<text x="2565" y="332.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >category_name</text>
+<text x="2565" y="364.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >description</text>
+<rect x="2349" y="506.0" width="432" height="184" fill="#FFFFFF" rx="12" stroke="#7893A1" stroke-width="2"/>
+<rect x="2350" y="507.0" width="430" height="48" fill="#DAEAC2" rx="11" stroke="none" stroke-width="2"/>
+<rect x="2350" y="539.0" width="430" height="16" fill="#DAEAC2" rx="0" stroke="none" stroke-width="2"/>
+<text x="2565" y="539.0" font-size="24" fill="#152F42" text-anchor="middle" font-weight="700" >REGION</text>
+<text x="2565" y="582.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="700" text-decoration="underline">region_id</text>
+<text x="2565" y="614.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >region_name</text>
+<text x="2565" y="646.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >region_type</text>
+<text x="2565" y="678.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >country</text>
+<rect x="2349" y="843.0" width="432" height="184" fill="#FFFFFF" rx="12" stroke="#7893A1" stroke-width="2"/>
+<rect x="2350" y="844.0" width="430" height="48" fill="#DAEAC2" rx="11" stroke="none" stroke-width="2"/>
+<rect x="2350" y="876.0" width="430" height="16" fill="#DAEAC2" rx="0" stroke="none" stroke-width="2"/>
+<text x="2565" y="876.0" font-size="24" fill="#152F42" text-anchor="middle" font-weight="700" >EQUIPMENT</text>
+<text x="2565" y="919.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="700" text-decoration="underline">equipment_id</text>
+<text x="2565" y="951.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >equipment_name</text>
+<text x="2565" y="983.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >description</text>
+<text x="2565" y="1015.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >material</text>
+<rect x="2349" y="1212.0" width="432" height="216" fill="#FFFFFF" rx="12" stroke="#7893A1" stroke-width="2"/>
+<rect x="2350" y="1213.0" width="430" height="48" fill="#DAEAC2" rx="11" stroke="none" stroke-width="2"/>
+<rect x="2350" y="1245.0" width="430" height="16" fill="#DAEAC2" rx="0" stroke="none" stroke-width="2"/>
+<text x="2565" y="1245.0" font-size="24" fill="#152F42" text-anchor="middle" font-weight="700" >SOURCE</text>
+<text x="2565" y="1288.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="700" text-decoration="underline">source_id</text>
+<text x="2565" y="1320.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >title</text>
+<text x="2565" y="1352.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >publisher</text>
+<text x="2565" y="1384.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >source_url</text>
+<text x="2565" y="1416.0" font-size="21" fill="#152F42" text-anchor="middle" font-weight="400" >accessed_on</text>
+<polyline points="285,723.0 285,424.0" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="167,573.5 285,536.5 403,573.5 285,610.5" fill="#E5D9F5" stroke="#537083" stroke-width="2"/>
+<text x="285" y="580.5" font-size="20" fill="#152F42" text-anchor="middle" font-weight="700" >HAS</text>
+<rect x="259" y="689.0" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="285" y="710.0" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >1</text>
+<rect x="259" y="430.0" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="285" y="451.0" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >0..1</text>
+<polyline points="285,907.0 285,1265.0" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="167,1086.0 285,1049.0 403,1086.0 285,1123.0" fill="#E5D9F5" stroke="#537083" stroke-width="2"/>
+<text x="285" y="1093.0" font-size="20" fill="#152F42" text-anchor="middle" font-weight="700" >OPENS</text>
+<rect x="259" y="913.0" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="285" y="934.0" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >1</text>
+<rect x="259" y="1231.0" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="285" y="1252.0" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >0..N</text>
+<polyline points="1425,579.0 1425,424.0" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1307,501.5 1425,464.5 1543,501.5 1425,538.5" fill="#E5D9F5" stroke="#537083" stroke-width="2"/>
+<text x="1425" y="508.5" font-size="20" fill="#152F42" text-anchor="middle" font-weight="700" >HAS NAME</text>
+<rect x="1399" y="545.0" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="1425" y="566.0" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >1</text>
+<rect x="1399" y="430.0" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="1425" y="451.0" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >0..N</text>
+<polyline points="1425,1051.0 1425,1185.0" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1307,1118.0 1425,1081.0 1543,1118.0 1425,1155.0" fill="#E5D9F5" stroke="#537083" stroke-width="2"/>
+<text x="1425" y="1125.0" font-size="20" fill="#152F42" text-anchor="middle" font-weight="700" >HAS RULES</text>
+<rect x="1399" y="1057.0" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="1425" y="1078.0" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >1</text>
+<rect x="1399" y="1151.0" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="1425" y="1172.0" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >0..N</text>
+<polyline points="501,740 558,740 558,280 661,280" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<rect x="504" y="711" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="530" y="732" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >M</text>
+<polyline points="1209,740 1152,740 1152,280 1049,280" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<rect x="1154" y="711" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="1180" y="732" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >N</text>
+<polyline points="1641,740 1698,740 1698,300 1801,300" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<rect x="1644" y="711" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="1670" y="732" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >N</text>
+<polyline points="2349,300 2292,300 2292,300 2189,300" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<rect x="2294" y="271" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="2320" y="292" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >M</text>
+<polyline points="501,790 578,790 578,510 661,510" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<rect x="504" y="761" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="530" y="782" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >M</text>
+<polyline points="1209,790 1132,790 1132,510 1049,510" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<rect x="1154" y="761" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="1180" y="782" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >N</text>
+<polyline points="1641,790 1718,790 1718,598 1801,598" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<rect x="1644" y="761" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="1670" y="782" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >N</text>
+<polyline points="2349,598 2272,598 2272,598 2189,598" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<rect x="2294" y="569" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="2320" y="590" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >M</text>
+<polyline points="501,840 578,840 578,909 639,909" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<rect x="504" y="811" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="530" y="832" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >1</text>
+<rect x="583" y="880" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="609" y="901" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >0..N</text>
+<polyline points="1209,840 1132,840 1132,909 1071,909" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<rect x="1154" y="811" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="1180" y="832" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >0..1</text>
+<rect x="1075" y="880" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="1101" y="901" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >0..N</text>
+<polyline points="1641,840 1718,840 1718,935 1801,935" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<rect x="1644" y="811" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="1670" y="832" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >N</text>
+<polyline points="2349,935 2272,935 2272,935 2189,935" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<rect x="2294" y="906" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="2320" y="927" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >M</text>
+<polyline points="501,890 558,890 558,1310 639,1310" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<rect x="504" y="861" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="530" y="882" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >1</text>
+<rect x="583" y="1281" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="609" y="1302" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >0..N</text>
+<polyline points="1209,890 1152,890 1152,1310 1071,1310" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<rect x="1154" y="861" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="1180" y="882" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >1</text>
+<rect x="1075" y="1281" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="1101" y="1302" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >0..N</text>
+<polyline points="1641,890 1698,890 1698,1320 1801,1320" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<rect x="1644" y="861" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="1670" y="882" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >N</text>
+<polyline points="2349,1320 2292,1320 2292,1320 2189,1320" fill="none" stroke="#49687B" stroke-width="3" stroke-linejoin="round"/>
+<rect x="2294" y="1291" width="52" height="28" fill="#F6F9FA" rx="5" stroke="none" stroke-width="2"/>
+<text x="2320" y="1312" font-size="19" fill="#152F42" text-anchor="middle" font-weight="700" >M</text>
+<rect x="46" y="1605" width="2758" height="120" fill="#E6EEF2" rx="12" stroke="none" stroke-width="2"/>
+<text x="75" y="1652" font-size="25" fill="#152F42" text-anchor="start" font-weight="600" >Rectangles show entities. Diamonds show relationships. Underlined fields identify records. M and N mean many. 0..1 means optional.</text>
+<text x="75" y="1697" font-size="23" fill="#425D70" text-anchor="start" font-weight="400" >A profile is optional. A member may have several sessions. Each activity belongs to one member. Only a game visit links to a game. A quiz result records score and total.</text>
+<rect x="2380" y="1628" width="32" height="32" fill="#ACE5D3" rx="5" stroke="none" stroke-width="2"/>
+<text x="2430" y="1653" font-size="23" fill="#152F42" text-anchor="start" font-weight="600" >community schema</text>
+</svg>

@@ -1,0 +1,59 @@
+{
+  "name": "website",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "prestart": "node scripts/local-db.js",
+    "start": "node server/start.js",
+    "predev": "node scripts/local-db.js",
+    "predev:api": "node scripts/local-db.js",
+    "db:start": "node scripts/local-db.js",
+    "db:stop": "node scripts/local-db.js stop",
+    "demo": "vite build && node scripts/demo.js",
+    "dev": "concurrently -k \"node --watch server/index.js\" \"vite\"",
+    "dev:web": "vite",
+    "dev:api": "node --watch server/index.js",
+    "seed:mongo": "node scripts/seed-mongo.js",
+    "build": "vite build",
+    "test": "node --test test/site.test.js",
+    "db:check": "node scripts/check-postgres.js",
+    "test:integration": "vite build && node integration/run.js",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@svg-maps/india": "^2.0.0",
+    "concurrently": "^10.1.0",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "lucide-react": "^1.86.0",
+    "mongodb": "^7.9.1",
+    "mongoose": "^9.13.2",
+    "pg": "^8.23.1",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "optionalDependencies": {
+    "@embedded-postgres/windows-x64": "17.12.0-beta.19"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/devtools": "^0.8.3",
+    "@vitejs/devtools-rolldown": "^0.8.3",
+    "@vitejs/devtools-vite": "^0.8.3",
+    "@vitejs/plugin-react": "^6.3.0",
+    "eslint": "^10.15.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.14.0",
+    "mongodb-memory-server-core": "^12.1.0",
+    "vite": "^8.4.0"
+  }
+}

@@ -1,0 +1,506 @@
+POSTGRESQL EXPLAINED FOR THIS PROJECT
+=====================================
+
+Practice all SQL examples on a disposable server. The website uses the permanent
+bharat_games database on port 5432. A rebuild would erase records.
+
+1. What PostgreSQL Is
+---------------------
+PostgreSQL is a database server. It stores information in tables and uses SQL (Structured Query Language) to add, read, change, and remove data.
+
+Simple comparison:
+- Database = Excel workbook
+- Table = worksheet
+- Row = one record, such as one game
+- Column = one property, such as game name or environment
+- PostgreSQL = database engine that stores and protects the data
+- pgAdmin = graphical application used to connect and run SQL
+- psql = command-line PostgreSQL client
+
+The project database is named bharat_games.
+
+2. Opening the Project in pgAdmin
+---------------------------------
+1. Open pgAdmin.
+2. Expand Servers.
+3. Expand the separate classroom server running PostgreSQL 17.
+4. Enter the postgres password if requested.
+5. Expand Databases.
+6. Select bharat_games.
+7. Right-click bharat_games and select Query Tool.
+
+Type SQL in the Query Tool and press F5 to run selected SQL or an open script.
+
+3. The Main SQL Commands
+------------------------
+CREATE creates a database object:
+
+CREATE TABLE game (
+    game_id INTEGER,
+    game_name VARCHAR(100)
+);
+
+INSERT adds a row:
+
+INSERT INTO game (game_name, description, environment)
+VALUES ('Kabaddi', 'A team raiding and tagging sport.', 'Outdoor');
+
+SELECT reads data:
+
+SELECT * FROM game;
+SELECT game_name, environment FROM game ORDER BY game_name;
+
+WHERE filters rows:
+
+SELECT game_name
+FROM game
+WHERE environment = 'Outdoor';
+
+UPDATE changes existing rows:
+
+UPDATE game
+SET description = 'A traditional team raiding sport.'
+WHERE game_name = 'Kabaddi';
+
+DELETE removes rows:
+
+DELETE FROM game
+WHERE game_name = 'Kabaddi';
+
+Always use WHERE with UPDATE or DELETE unless every row is intentionally affected.
+
+4. Project Tables
+-----------------
+game: Main game information.
+app_user: Registered users and password hashes.
+category: Classifications such as Board Game or Team Sport.
+region: Indian states, UTs, and cultural regions.
+equipment: Playing equipment and surfaces.
+source: Cited references.
+game_category: Links games to categories.
+game_region: Links games to regions and records why.
+game_alias: Regional or alternative names.
+ruleset: Setup, win condition, and player range.
+game_equipment: Links games to equipment and quantity.
+favorite: A user's saved games.
+review: A user's rating and text about a game.
+game_source: Links sources to supported claims.
+
+The website adds five optional columns to public.game in 13_website.sql.
+native_name, artwork_key, accent_color, player_label and display_category
+override how a game appears on screen. Game categories still use game_category.
+
+14_community.sql adds four tables under the community schema.
+community.profile: One optional profile per user. Region is free text.
+community.session: A token hash and expiry for each member session.
+community.activity: Either a game visit or a quiz score and total.
+community.contribution: A local story, rule, name or equipment suggestion
+for one game. An editor can approve or reject it.
+
+Basic table view:
+
+SELECT * FROM game ORDER BY game_name;
+
+The seed database contains 12 games.
+
+5. Primary Keys and Foreign Keys
+--------------------------------
+A primary key uniquely identifies a row.
+
+In the game table, game_id is the primary key. Kabaddi uses game_id 1003. No second game row can use that exact ID.
+
+A foreign key says a value must match a row in another table.
+For example:
+- game_region.game_id refers to game.game_id.
+- game_region.region_id refers to region.region_id.
+
+This prevents broken links such as a region association pointing to a nonexistent game.
+
+A junction table represents many-to-many relationships.
+A game can belong to many categories, and a category can contain many games. game_category stores these links.
+
+SELECT * FROM game_category ORDER BY game_id, category_id;
+
+6. JOIN and Aliases
+-------------------
+A JOIN combines matching rows from multiple tables.
+
+Example: show game names and category names.
+
+SELECT g.game_name, c.category_name
+FROM game_category gc
+JOIN game g ON g.game_id = gc.game_id
+JOIN category c ON c.category_id = gc.category_id
+ORDER BY g.game_name, c.category_name;
+
+Meaning:
+- g is a short temporary name for game.
+- gc is a short name for game_category.
+- c is a short name for category.
+- ON states how matching IDs are connected.
+
+Example: Kabaddi region details.
+
+SELECT r.region_name, gr.association_type, gr.cultural_notes
+FROM game_region gr
+JOIN game g ON g.game_id = gr.game_id
+JOIN region r ON r.region_id = gr.region_id
+WHERE g.game_name = 'Kabaddi';
+
+INNER JOIN shows only matching rows. LEFT JOIN retains every row from the left table even when no match exists.
+
+SELECT g.game_name, r.region_name
+FROM game g
+LEFT JOIN game_region gr ON gr.game_id = g.game_id
+LEFT JOIN region r ON r.region_id = gr.region_id
+ORDER BY g.game_name;
+
+A missing value appears as NULL. NULL means unknown, missing, or not applicable.
+
+7. Views
+--------
+A view is a saved SQL SELECT. It can be queried like a table but usually does not copy the data.
+
+SELECT * FROM vw_game_overview ORDER BY game_name;
+
+Important project views:
+- vw_game_overview: game summary and counts.
+- vw_game_region_details: game-region links and reasons.
+- vw_game_equipment_details: equipment used by each game.
+- vw_game_rules: rules and readable player ranges.
+- vw_game_references: sources and supported claims.
+- vw_region_game_count: number of games per region.
+- vw_category_game_count: number of games per category.
+- vw_game_popularity: approved ratings and favorites.
+- vw_data_gaps: missing research fields.
+- vw_pending_reviews: review moderation queue.
+- vw_user_activity: aggregate user activity without private fields.
+
+8. Functions
+------------
+A function is reusable SQL or SQL/PLpgSQL logic that returns a value or rows.
+
+SELECT * FROM fn_games_by_region('Karnataka');
+SELECT * FROM fn_games_by_category('Board Game');
+SELECT * FROM fn_game_equipment('Lagori');
+SELECT * FROM fn_search_games('danda');
+SELECT fn_region_game_count('Andhra Pradesh');
+
+SELECT fn_resolve_game_id('Pithoo');
+
+Pithoo resolves to Lagori because Pithoo is stored as an alias.
+
+9. Procedures
+-------------
+A procedure performs one or more actions.
+
+The project has sp_add_game for adding a game and its category/region links together. A procedure is useful for atomic actions: all parts succeed or none are saved.
+
+The project also has sp_moderate_review to approve, reject, or return a review to pending.
+
+10. Transactions
+----------------
+A transaction groups statements that must succeed or fail together.
+
+BEGIN;
+INSERT INTO game (game_name, description, environment)
+VALUES ('Demo Game', 'Temporary example', 'Outdoor');
+ROLLBACK;
+
+- BEGIN starts a transaction.
+- COMMIT permanently saves it.
+- ROLLBACK cancels it.
+
+A normal ROLLBACK removes the temporary insert and leaves the original data unchanged.
+
+11. Constraints
+---------------
+A constraint is a rule PostgreSQL checks automatically.
+
+- NOT NULL: value cannot be missing.
+- UNIQUE: duplicate values are forbidden.
+- PRIMARY KEY: unique row identifier.
+- FOREIGN KEY: reference must exist in another table.
+- CHECK: value must pass a condition.
+
+Examples:
+- environment must be Indoor, Outdoor, or Both.
+- rating must be 1 through 5.
+- equipment quantity must be greater than zero.
+- an email must resemble an email address.
+
+Invalid SQL is rejected by the database, even if the application UI does not validate it.
+
+12. Triggers
+------------
+A trigger runs automatically when rows are inserted, updated, or deleted.
+
+In this project:
+- New reviews automatically become pending.
+- Editing an approved review's text/rating sends it back to pending.
+- Game creation time cannot be changed.
+- An alias cannot equal another game’s main name.
+- Pithoo cannot be added as a separate game if it is already Lagori’s alias.
+- A ruleset cannot be verified unless the game has a source.
+- Usernames are trimmed and emails lowercased.
+
+Triggers enforce rules everywhere, even outside pgAdmin.
+
+13. Indexes
+-----------
+An index makes some searches faster.
+
+It is like a book's index: it provides a shortcut to relevant pages instead of checking every page.
+
+03_indexes.sql adds indexes for:
+- Foreign-key joins.
+- Case-insensitive game/alias/region names.
+- Approved reviews.
+- Pending-review queue order.
+- Game environment.
+- Full-text search over name and description.
+
+PostgreSQL may ignore an index on only 12 games because reading them sequentially is cheap. The project includes EXPLAIN examples.
+
+14. Password Security
+---------------------
+Passwords are hashed, not stored as plain text.
+
+Register:
+
+SELECT fn_register_user('example_user', 'example@example.com', 'A-safe-password1');
+
+Verify login:
+
+SELECT fn_verify_login('example_user', 'A-safe-password1');
+
+A wrong password returns NULL.
+
+The application role should never read password_hash directly. It calls SECURITY DEFINER credential functions instead.
+
+15. PostgreSQL Roles and Permissions
+------------------------------------
+PostgreSQL roles control allowed actions.
+
+bharat_admin: Full database control.
+bharat_editor: Content editing and review moderation.
+bharat_app: Intended application role.
+bharat_readonly: Read content/public reports only.
+
+They are NOLOGIN group roles, not direct accounts. A login account can be granted membership in a group.
+
+Test readonly access:
+
+SET ROLE bharat_readonly;
+SELECT * FROM game;
+SELECT * FROM app_user;
+RESET ROLE;
+
+The game query works. The app_user query fails permission denied.
+
+16. Aggregate Functions
+-----------------------
+Aggregates calculate from multiple rows.
+
+- COUNT(): number of rows.
+- AVG(): average.
+- SUM(): total.
+- MIN()/MAX(): smallest/largest.
+- string_agg(): combine text values.
+
+Example:
+
+SELECT COUNT(*) AS game_count FROM game;
+
+Category counts:
+
+SELECT c.category_name,
+       COUNT(gc.game_id) AS game_count
+FROM category c
+LEFT JOIN game_category gc ON gc.category_id = c.category_id
+GROUP BY c.category_name
+ORDER BY c.category_name;
+
+GROUP BY collects rows into groups before calculation.
+
+17. Subqueries
+--------------
+A subquery is a query inside another query.
+
+SELECT game_name
+FROM game g
+WHERE EXISTS (
+    SELECT 1
+    FROM ruleset r
+    WHERE r.game_id = g.game_id
+);
+
+EXISTS means “at least one matching row exists.”
+
+18. Set Operations
+------------------
+UNION combines results and removes duplicate rows.
+UNION ALL combines results and keeps duplicates.
+INTERSECT keeps rows present in both results.
+EXCEPT keeps rows in the first result that are absent from the second.
+
+Every searchable name:
+
+SELECT game_name FROM game
+UNION
+SELECT alias_name FROM game_alias;
+
+19. Window Functions
+--------------------
+A window function calculates over related rows without collapsing the result into one row.
+
+SELECT g.game_name,
+       COUNT(gr.region_id) AS region_count,
+       RANK() OVER (ORDER BY COUNT(gr.region_id) DESC) AS rank_by_regions
+FROM game g
+LEFT JOIN game_region gr ON gr.game_id = g.game_id
+GROUP BY g.game_id, g.game_name
+ORDER BY rank_by_regions, g.game_name;
+
+RANK() OVER (...) instructs PostgreSQL how to rank the rows.
+
+20. Full Text and Pattern Search
+--------------------------------
+Case-insensitive pattern search:
+
+SELECT game_name, description
+FROM game
+WHERE description ILIKE '%stone%'
+   OR game_name ILIKE '%stone%';
+
+ILIKE ignores case. % means any text sequence.
+
+Full-text search:
+
+SELECT game_name
+FROM game
+WHERE to_tsvector('english', game_name || ' ' || description)
+      @@ plainto_tsquery('english', 'board pits');
+
+21. Practical Viva Demonstration Order
+--------------------------------------
+Run these in pgAdmin:
+
+1. Show all games:
+
+SELECT game_name, environment, min_players
+FROM game
+ORDER BY game_name;
+
+2. Show game/category links:
+
+SELECT g.game_name, c.category_name
+FROM game_category gc
+JOIN game g ON g.game_id = gc.game_id
+JOIN category c ON c.category_id = gc.category_id
+ORDER BY g.game_name, c.category_name;
+
+3. Show Karnataka games:
+
+SELECT * FROM fn_games_by_region('Karnataka');
+
+4. Show Lagori equipment:
+
+SELECT * FROM fn_game_equipment('Lagori');
+
+5. Show overview report:
+
+SELECT * FROM vw_game_overview ORDER BY game_name;
+
+6. Show missing information:
+
+SELECT * FROM vw_data_gaps;
+
+7. Resolve Pithoo:
+
+SELECT fn_resolve_game_id('Pithoo');
+
+8. Test readonly permissions:
+
+SET ROLE bharat_readonly;
+SELECT * FROM game;
+SELECT * FROM app_user;
+RESET ROLE;
+
+9. Run validation script postgresql/07_validate_data.sql. Expect 23 PASS rows.
+10. Run postgresql/10_constraint_trigger_tests.sql. Expect 40 PASS rows.
+
+22. Main SQL Script Order
+-------------------------
+- 00_create_database.sql: Creates bharat_games.
+- 01_schema.sql: Creates/drops and recreates 14 tables.
+- 02_seed_data.sql: Loads workbook data.
+- 03_indexes.sql: Creates search/join indexes.
+- 04_functions_triggers.sql: Creates routines and triggers.
+- 05_views.sql: Creates report views.
+- 06_security.sql: Creates roles/functions/grants.
+- 07_validate_data.sql: Checks build and seed counts.
+- 08_queries.sql: Analytical demonstrations.
+- 09_dml_transactions_demo.sql: Transaction demonstrations.
+- 10_constraint_trigger_tests.sql: 40 automated tests.
+- 11_test_activity.sql: Optional demo accounts/reviews.
+- 12_remove_test_activity.sql: Removes optional demo data.
+- 13_website.sql: Adds game display fields to the public schema.
+- 14_community.sql: Adds member tables and permissions.
+- bharat_games_full.sql: Combined pgAdmin build for 01 through 07.
+- run_all.sql: psql runner for 01 through 07.
+
+Warning: 01_schema.sql, bharat_games_full.sql and full rebuild operations drop/recreate project tables and existing project data. Back up before rerunning on valuable data.
+
+23. Sequences and Missing IDs
+-----------------------------
+Identity columns use sequences. A rollback does not return the sequence number. For example, a test may use ID 1013, roll back, and the next row may use 1014. Skipped IDs are normal and harmless.
+
+24. Common Beginner Mistakes
+----------------------------
+- Forgetting FROM in SELECT.
+- Forgetting quotes around text: 'Kabaddi', not Kabaddi.
+- Using WHERE with missing values: use IS NULL / IS NOT NULL instead.
+- Running UPDATE or DELETE without WHERE.
+- Running 01_schema.sql over data you need to keep.
+- Running psql-only run_all.sql in pgAdmin.
+- Confusing tables with views.
+- Confusing functions with procedures.
+- Reading password_hash directly.
+- Treating a review status as permanently approved if rating or text is edited.
+
+25. Viva Terms
+--------------
+DDL: Data Definition Language: CREATE, ALTER, DROP.
+DML: Data Manipulation Language: INSERT, UPDATE, DELETE.
+DQL: Data Query Language: SELECT.
+DCL: Data Control Language: GRANT, REVOKE.
+TCL: Transaction Control Language: BEGIN, COMMIT, ROLLBACK, SAVEPOINT.
+3NF: Third normal form.
+Normalization: Organizing data to reduce duplication and update conflicts.
+Referential integrity: Foreign keys ensure valid references.
+Cascade: Dependent data changes/deletes automatically.
+Restrict: A change/delete is blocked when dependents exist.
+View: Saved reporting query.
+Function: Reusable calculation/query routine.
+Procedure: Reusable multi-action database operation.
+Trigger: Automatic action on insert/update/delete.
+Index: Search acceleration structure.
+Partial index: Index only matching rows.
+GIN index: PostgreSQL index used for full-text/composite searching.
+Security definer: Routine executes through controlled owner privileges.
+
+26. Website walkthrough
+-----------------------
+Open the Pipeline page and select a game. React requests its record from
+Express. The API reads PostgreSQL and returns JSON. The website can use
+local illustrations and labels when game display fields are blank.
+
+A signed-in member saves a game in public.favorite. Its two-column primary
+key prevents duplicate bookmarks. A guest saves games in the browser.
+The website uses a separate administrator login for catalog edits.
+After validation, the API writes related changes in a transaction. A failed
+transaction rolls back. Successful changes survive a website restart.
+
+To check the live connection without editing data, run npm run db:check
+from website. Run npm run test:integration for a disposable test setup.

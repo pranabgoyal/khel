@@ -1,0 +1,957 @@
+[
+  {
+    "id": 1001,
+    "name": "Aankh Micholi",
+    "description": "A group outdoor game in which one player is blindfolded and tries to catch another player; other players move around and may make sounds to guide the denner.",
+    "type": "Outdoor",
+    "origin": null,
+    "duration": null,
+    "minimum": null,
+    "native": "आँख-मिचौली",
+    "image": "catch",
+    "accent": "#df6a43",
+    "players": "2+",
+    "category": "Children's Game",
+    "categories": [
+      "Children's Game",
+      "Group Game",
+      "Outdoor Game"
+    ],
+    "regions": [],
+    "aliases": [],
+    "equipment": [
+      "Blindfold cloth"
+    ],
+    "rules": [
+      {
+        "game_id": 1001,
+        "players": "2+",
+        "game_name": "Aankh Micholi",
+        "ruleset_id": 5001,
+        "is_verified": true,
+        "ruleset_name": "D'Source documented version",
+        "winning_condition": "The denner tries to catch another participant. In a documented variant, the denner must also identify the caught player correctly. The caught player becomes the next denner when the applicable rule is satisfied.",
+        "setup_instructions": "One participant is selected as the denner and blindfolded with a piece of cloth. Other participants move around in an open space and may make sounds to guide the denner."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Indian Games – Culture of Play: Types of Games",
+        "game_id": 1001,
+        "game_name": "Aankh Micholi",
+        "publisher": "D'Source, IDC, IIT Bombay (Seema Periwal and Prof. Ravi Poovaiah)",
+        "source_id": 2,
+        "source_url": "https://www.dsource.in/resource/indian-games/types-games",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "Used for broad classification context (indoor/outdoor/board games)."
+      },
+      {
+        "title": "Aankh Micholi",
+        "game_id": 1001,
+        "game_name": "Aankh Micholi",
+        "publisher": "D'Source, IDC, IIT Bombay (Seema Periwal and Prof. Ravi Poovaiah)",
+        "source_id": 3,
+        "source_url": "https://www.dsource.in/resource/indian-games/outdoor-games/aankh-micholi",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "Supports the description, setup, blindfold use and variant rule summary."
+      }
+    ],
+    "region": ""
+  },
+  {
+    "id": 1002,
+    "name": "Gilli Danda",
+    "description": "An outdoor striking game played with a short tapered piece (gilli) and a longer stick (danda). A player flicks and strikes the gilli while opponents try to catch it.",
+    "type": "Outdoor",
+    "origin": null,
+    "duration": null,
+    "minimum": 4,
+    "native": "गिल्लि दण्डा",
+    "image": "gilli",
+    "accent": "#c88a31",
+    "players": "4+",
+    "category": "Group Game",
+    "categories": [
+      "Children's Game",
+      "Group Game",
+      "Outdoor Game"
+    ],
+    "regions": [
+      "Andhra Pradesh",
+      "Delhi",
+      "Gujarat",
+      "Himachal Pradesh",
+      "Karnataka",
+      "Madhya Pradesh",
+      "Maharashtra",
+      "Punjab",
+      "Tamil Nadu",
+      "Uttar Pradesh",
+      "Uttarakhand",
+      "West Bengal"
+    ],
+    "aliases": [
+      "Gulli Danda",
+      "Kitti Pul",
+      "Danguli",
+      "Chinni Dandu",
+      "Viti Dandu",
+      "Gooti Billa"
+    ],
+    "equipment": [
+      "Danda (long stick)",
+      "Gilli (short tapered stick)"
+    ],
+    "rules": [
+      {
+        "game_id": 1002,
+        "players": "4+",
+        "game_name": "Gilli Danda",
+        "ruleset_id": 5002,
+        "is_verified": true,
+        "ruleset_name": "D'Source documented version",
+        "winning_condition": "The opposing side attempts to catch the gilli. A hitter's turn ends if the gilli is caught or if the hitter fails to flick it after three chances. The cited description measures the hitter's score by distance; local scoring rules vary.",
+        "setup_instructions": "Players form a hitter side and an opposing side. The player uses the long danda to flick the short tapered gilli into the air and strike it for distance."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Fit India School Week – Revised Circular 71/2019, Annexure A: Indigenous Games",
+        "game_id": 1002,
+        "game_name": "Gilli Danda",
+        "publisher": "Central Board of Secondary Education",
+        "source_id": 1,
+        "source_url": "https://cbseacademic.nic.in/web_material/Circulars/2019/71_Circular_2019.pdf",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "CBSE Annexure A supports state-wise listings and regional occurrence."
+      },
+      {
+        "title": "Indian Games – Culture of Play: Types of Games",
+        "game_id": 1002,
+        "game_name": "Gilli Danda",
+        "publisher": "D'Source, IDC, IIT Bombay (Seema Periwal and Prof. Ravi Poovaiah)",
+        "source_id": 2,
+        "source_url": "https://www.dsource.in/resource/indian-games/types-games",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "Used for broad classification context."
+      },
+      {
+        "title": "Gilli Danda",
+        "game_id": 1002,
+        "game_name": "Gilli Danda",
+        "publisher": "D'Source, IDC, IIT Bombay (Seema Periwal and Prof. Ravi Poovaiah)",
+        "source_id": 4,
+        "source_url": "https://www.dsource.in/resource/indian-games/outdoor-games/gilli-danda",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "Supports description, minimum group size, regional names, rules and gilli/danda equipment."
+      },
+      {
+        "title": "Promotion of Rural and Indigenous/Tribal Games",
+        "game_id": 1002,
+        "game_name": "Gilli Danda",
+        "publisher": "Press Information Bureau, Ministry of Youth Affairs and Sports",
+        "source_id": 15,
+        "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1845122&lang=2&reg=48",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "Ministry release includes Gilli Danda among documented indigenous games."
+      }
+    ],
+    "region": "Andhra Pradesh · Delhi · Gujarat · Himachal Pradesh · Karnataka · Madhya Pradesh · Maharashtra · Punjab · Tamil Nadu · Uttar Pradesh · Uttarakhand · West Bengal"
+  },
+  {
+    "id": 1003,
+    "name": "Kabaddi",
+    "description": "A two-team contact sport in which a raider enters the opposing half, attempts to tag opponents and return to their half while sustaining a single breath; defenders try to stop the raider.",
+    "type": "Outdoor",
+    "origin": null,
+    "duration": null,
+    "minimum": 14,
+    "native": "कबड्डी",
+    "image": "kabaddi",
+    "accent": "#2f6a54",
+    "players": "14",
+    "category": "Team Sport",
+    "categories": [
+      "Group Game",
+      "Outdoor Game",
+      "Team Sport"
+    ],
+    "regions": [
+      "Andhra Pradesh",
+      "Dadra and Nagar Haveli (source-era region)",
+      "Jharkhand",
+      "Lakshadweep",
+      "Telangana"
+    ],
+    "aliases": [
+      "Kabbadi",
+      "Chedugudu",
+      "Hu-Tu-Tu",
+      "Hadudu",
+      "Chu-Kit-Kit"
+    ],
+    "equipment": [
+      "Marked Kabaddi court"
+    ],
+    "rules": [
+      {
+        "game_id": 1003,
+        "players": "14",
+        "game_name": "Kabaddi",
+        "ruleset_id": 5003,
+        "is_verified": true,
+        "ruleset_name": "D'Source documented team version",
+        "winning_condition": "The raider scores by touching opponents and returning safely. Defenders try to hold the raider and prevent a return. The cited description states that the team left with players on the court wins.",
+        "setup_instructions": "Two teams of seven take positions on opposite sides of a rectangular court. A raider crosses into the opposing half while continuously chanting Kabaddi in one breath, attempts to touch opponents and returns to their half."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Fit India School Week – Revised Circular 71/2019, Annexure A: Indigenous Games",
+        "game_id": 1003,
+        "game_name": "Kabaddi",
+        "publisher": "Central Board of Secondary Education",
+        "source_id": 1,
+        "source_url": "https://cbseacademic.nic.in/web_material/Circulars/2019/71_Circular_2019.pdf",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "CBSE Annexure A supports state-wise listings."
+      },
+      {
+        "title": "Indian Games – Culture of Play: Types of Games",
+        "game_id": 1003,
+        "game_name": "Kabaddi",
+        "publisher": "D'Source, IDC, IIT Bombay (Seema Periwal and Prof. Ravi Poovaiah)",
+        "source_id": 2,
+        "source_url": "https://www.dsource.in/resource/indian-games/types-games",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "Used for broad classification context."
+      },
+      {
+        "title": "Kabaddi",
+        "game_id": 1003,
+        "game_name": "Kabaddi",
+        "publisher": "D'Source, IDC, IIT Bombay (Seema Periwal and Prof. Ravi Poovaiah)",
+        "source_id": 5,
+        "source_url": "https://www.dsource.in/resource/indian-games/outdoor-games/kabaddi",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "Supports team size, raid and defensive objective, regional names and court setup."
+      },
+      {
+        "title": "Promotion of Rural and Indigenous/Tribal Games",
+        "game_id": 1003,
+        "game_name": "Kabaddi",
+        "publisher": "Press Information Bureau, Ministry of Youth Affairs and Sports",
+        "source_id": 15,
+        "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1845122&lang=2&reg=48",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "Ministry release includes Kabaddi among documented indigenous disciplines."
+      }
+    ],
+    "region": "Andhra Pradesh · Dadra and Nagar Haveli (source-era region) · Jharkhand · Lakshadweep · Telangana"
+  },
+  {
+    "id": 1004,
+    "name": "Kho Kho",
+    "description": "A traditional chasing-and-running team sport played on a rectangular court, with seated chasers, an active chaser and defenders who try to avoid being tagged.",
+    "type": "Outdoor",
+    "origin": null,
+    "duration": null,
+    "minimum": 24,
+    "native": "खो-खो",
+    "image": "kho",
+    "accent": "#b5473c",
+    "players": "24",
+    "category": "Team Sport",
+    "categories": [
+      "Group Game",
+      "Outdoor Game",
+      "Team Sport"
+    ],
+    "regions": [
+      "Andhra Pradesh",
+      "Maharashtra"
+    ],
+    "aliases": [
+      "Kho-Kho"
+    ],
+    "equipment": [
+      "Kho Kho court",
+      "Kho Kho poles"
+    ],
+    "rules": [
+      {
+        "game_id": 1004,
+        "players": "24",
+        "game_name": "Kho Kho",
+        "ruleset_id": 5004,
+        "is_verified": true,
+        "ruleset_name": "D'Source documented team version",
+        "winning_condition": "Teams alternate between chasing and defence. The objective is to dismiss/tag all opponents in the shortest time. The cited description gives seven-minute chasing and running turns; local and formal competition rules may differ.",
+        "setup_instructions": "The cited format uses two teams of 12; nine enter the court and three are reserves. Eight chasers sit on the central line facing alternate directions; one active chaser begins near a pole. Defenders enter in batches of three."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Fit India School Week – Revised Circular 71/2019, Annexure A: Indigenous Games",
+        "game_id": 1004,
+        "game_name": "Kho Kho",
+        "publisher": "Central Board of Secondary Education",
+        "source_id": 1,
+        "source_url": "https://cbseacademic.nic.in/web_material/Circulars/2019/71_Circular_2019.pdf",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "CBSE Annexure A supports state-wise listings."
+      },
+      {
+        "title": "Indian Games – Culture of Play: Types of Games",
+        "game_id": 1004,
+        "game_name": "Kho Kho",
+        "publisher": "D'Source, IDC, IIT Bombay (Seema Periwal and Prof. Ravi Poovaiah)",
+        "source_id": 2,
+        "source_url": "https://www.dsource.in/resource/indian-games/types-games",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "Used for broad classification context."
+      },
+      {
+        "title": "Kho Kho",
+        "game_id": 1004,
+        "game_name": "Kho Kho",
+        "publisher": "D'Source, IDC, IIT Bombay (Seema Periwal and Prof. Ravi Poovaiah)",
+        "source_id": 6,
+        "source_url": "https://www.dsource.in/resource/indian-games/outdoor-games/kho-kho",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "Supports court dimensions, team composition, innings and play description."
+      },
+      {
+        "title": "Promotion of Rural and Indigenous/Tribal Games",
+        "game_id": 1004,
+        "game_name": "Kho Kho",
+        "publisher": "Press Information Bureau, Ministry of Youth Affairs and Sports",
+        "source_id": 15,
+        "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1845122&lang=2&reg=48",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "Ministry release includes Kho-Kho among documentaries of indigenous games."
+      }
+    ],
+    "region": "Andhra Pradesh · Maharashtra"
+  },
+  {
+    "id": 1005,
+    "name": "Lagori",
+    "description": "A two-team outdoor game in which one team knocks down a stack of flat stones with a ball and attempts to rebuild it while the other team tries to hit players with the ball.",
+    "type": "Outdoor",
+    "origin": null,
+    "duration": null,
+    "minimum": 6,
+    "native": "लागोरी",
+    "image": "lagori",
+    "accent": "#b87549",
+    "players": "6+",
+    "category": "Team Sport",
+    "categories": [
+      "Children's Game",
+      "Group Game",
+      "Outdoor Game",
+      "Team Sport"
+    ],
+    "regions": [
+      "Madhya Pradesh",
+      "Pan-India"
+    ],
+    "aliases": [
+      "Pithoo",
+      "Sitoliya",
+      "Saat Patha",
+      "Lingocha",
+      "Ezhu Kallu",
+      "Dabba Kal"
+    ],
+    "equipment": [
+      "Flat stones (Lagori)",
+      "Softball"
+    ],
+    "rules": [
+      {
+        "game_id": 1005,
+        "players": "6+",
+        "game_name": "Lagori",
+        "ruleset_id": 5005,
+        "is_verified": true,
+        "ruleset_name": "D'Source documented version",
+        "winning_condition": "The seeker team tries to rebuild the pile before its players are hit. Teams reverse roles when a seeker is hit before the pile is rebuilt. The source describes the team that restores more piles over the specified period as the winner.",
+        "setup_instructions": "Two teams (at least three players per team) play with a stack of 7–11 flat stones and a softball. The seeker team attempts to knock down the stack and rebuild it; the hitter team tries to hit seekers with the ball."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Fit India School Week – Revised Circular 71/2019, Annexure A: Indigenous Games",
+        "game_id": 1005,
+        "game_name": "Lagori",
+        "publisher": "Central Board of Secondary Education",
+        "source_id": 1,
+        "source_url": "https://cbseacademic.nic.in/web_material/Circulars/2019/71_Circular_2019.pdf",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "CBSE Annexure A lists Sitholia under Madhya Pradesh; cross-referenced with D'Source's Sitoliya variant name."
+      },
+      {
+        "title": "Indian Games – Culture of Play: Types of Games",
+        "game_id": 1005,
+        "game_name": "Lagori",
+        "publisher": "D'Source, IDC, IIT Bombay (Seema Periwal and Prof. Ravi Poovaiah)",
+        "source_id": 2,
+        "source_url": "https://www.dsource.in/resource/indian-games/types-games",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "Used for broad classification context."
+      },
+      {
+        "title": "Lagori",
+        "game_id": 1005,
+        "game_name": "Lagori",
+        "publisher": "D'Source, IDC, IIT Bombay (Seema Periwal and Prof. Ravi Poovaiah)",
+        "source_id": 7,
+        "source_url": "https://www.dsource.in/resource/indian-games/outdoor-games/lagori",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "Supports team size, equipment range, rules, variants and alternate names."
+      },
+      {
+        "title": "Promotion of Rural and Indigenous/Tribal Games",
+        "game_id": 1005,
+        "game_name": "Lagori",
+        "publisher": "Press Information Bureau, Ministry of Youth Affairs and Sports",
+        "source_id": 15,
+        "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1845122&lang=2&reg=48",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "Ministry release includes Lagori among documentaries of indigenous games."
+      }
+    ],
+    "region": "Madhya Pradesh · Pan-India"
+  },
+  {
+    "id": 1006,
+    "name": "Marbles",
+    "description": "A traditional outdoor game with regional variants. In one documented version, players shoot marbles to knock other marbles out of a ground circle and keep those they dislodge.",
+    "type": "Outdoor",
+    "origin": null,
+    "duration": null,
+    "minimum": null,
+    "native": "कंचे",
+    "image": "marbles",
+    "accent": "#607f78",
+    "players": "Not specified",
+    "category": "Children's Game",
+    "categories": [
+      "Children's Game",
+      "Group Game",
+      "Outdoor Game"
+    ],
+    "regions": [
+      "Maharashtra",
+      "Odisha",
+      "Pan-India"
+    ],
+    "aliases": [
+      "Kanche",
+      "Kanchey",
+      "Golli Gundu"
+    ],
+    "equipment": [
+      "Marbles"
+    ],
+    "rules": [
+      {
+        "game_id": 1006,
+        "players": "Not specified",
+        "game_name": "Marbles",
+        "ruleset_id": 5006,
+        "is_verified": true,
+        "ruleset_name": "D'Source documented circle version",
+        "winning_condition": "Players keep marbles they knock out. The game ends when no marbles remain in the circle; the player with the most collected marbles wins. Other regional versions also exist.",
+        "setup_instructions": "Draw a circle approximately 2–3 feet in diameter. Each player contributes two marbles to the centre. Players take turns shooting their own marbles from a throwing line to knock marbles out of the circle."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Fit India School Week – Revised Circular 71/2019, Annexure A: Indigenous Games",
+        "game_id": 1006,
+        "game_name": "Marbles",
+        "publisher": "Central Board of Secondary Education",
+        "source_id": 1,
+        "source_url": "https://cbseacademic.nic.in/web_material/Circulars/2019/71_Circular_2019.pdf",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "CBSE Annexure A supports Maharashtra and Odisha mentions."
+      },
+      {
+        "title": "Indian Games – Culture of Play: Types of Games",
+        "game_id": 1006,
+        "game_name": "Marbles",
+        "publisher": "D'Source, IDC, IIT Bombay (Seema Periwal and Prof. Ravi Poovaiah)",
+        "source_id": 2,
+        "source_url": "https://www.dsource.in/resource/indian-games/types-games",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "Used for broad classification context."
+      },
+      {
+        "title": "Marbles",
+        "game_id": 1006,
+        "game_name": "Marbles",
+        "publisher": "D'Source, IDC, IIT Bombay (Seema Periwal and Prof. Ravi Poovaiah)",
+        "source_id": 8,
+        "source_url": "https://www.dsource.in/resource/indian-games/outdoor-games/marbles",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "Supports common names, circle version, equipment quantity and scoring summary."
+      }
+    ],
+    "region": "Maharashtra · Odisha · Pan-India"
+  },
+  {
+    "id": 1007,
+    "name": "Stapoo",
+    "description": "A hopping game in which players toss a small flat stone into a numbered ground grid and hop through the grid in sequence. Grid patterns and rules vary by region.",
+    "type": "Outdoor",
+    "origin": null,
+    "duration": null,
+    "minimum": null,
+    "native": "स्टापू",
+    "image": "stapoo",
+    "accent": "#7c7a45",
+    "players": "Not specified",
+    "category": "Children's Game",
+    "categories": [
+      "Children's Game",
+      "Outdoor Game"
+    ],
+    "regions": [
+      "Madhya Pradesh",
+      "Maharashtra",
+      "Northern India",
+      "West Bengal"
+    ],
+    "aliases": [
+      "Tikkar Billa",
+      "Chhipri",
+      "Kith Kith"
+    ],
+    "equipment": [
+      "Stapoo marker stone",
+      "Stapoo grid markings"
+    ],
+    "rules": [
+      {
+        "game_id": 1007,
+        "players": "Not specified",
+        "game_name": "Stapoo",
+        "ruleset_id": 5007,
+        "is_verified": true,
+        "ruleset_name": "D'Source documented version",
+        "winning_condition": "A player progresses the marker through the numbered grid. A turn is lost if the marker misses its square or the player loses balance. The first player to move the marker through the entire grid wins. Grid layouts vary by region.",
+        "setup_instructions": "Draw a numbered hopping grid on flat ground using chalk or a stick in sand. Players take turns throwing a small flat stone into the first square and hopping through the grid, using one or both feet according to the square. D'Source notes that any number may play; 3–5 players are common, and larger groups can use additional grids."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Fit India School Week – Revised Circular 71/2019, Annexure A: Indigenous Games",
+        "game_id": 1007,
+        "game_name": "Stapoo",
+        "publisher": "Central Board of Secondary Education",
+        "source_id": 1,
+        "source_url": "https://cbseacademic.nic.in/web_material/Circulars/2019/71_Circular_2019.pdf",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "CBSE Annexure A lists Stapu under Madhya Pradesh."
+      },
+      {
+        "title": "Indian Games – Culture of Play: Types of Games",
+        "game_id": 1007,
+        "game_name": "Stapoo",
+        "publisher": "D'Source, IDC, IIT Bombay (Seema Periwal and Prof. Ravi Poovaiah)",
+        "source_id": 2,
+        "source_url": "https://www.dsource.in/resource/indian-games/types-games",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "Used for broad classification context."
+      },
+      {
+        "title": "Stapoo",
+        "game_id": 1007,
+        "game_name": "Stapoo",
+        "publisher": "D'Source, IDC, IIT Bombay (Seema Periwal and Prof. Ravi Poovaiah)",
+        "source_id": 9,
+        "source_url": "https://www.dsource.in/resource/indian-games/outdoor-games/stapoo",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "Supports commonly used player range, equipment, hopping setup, rules and regional names."
+      }
+    ],
+    "region": "Madhya Pradesh · Maharashtra · Northern India · West Bengal"
+  },
+  {
+    "id": 1008,
+    "name": "Kokla Chappaki",
+    "description": "A circle game documented in Punjab: a seeker carries a small cloth around seated players, drops it behind one player and runs as that player gives chase.",
+    "type": "Outdoor",
+    "origin": null,
+    "duration": null,
+    "minimum": 2,
+    "native": "कोकला छापकी",
+    "image": "kokla",
+    "accent": "#cc8a53",
+    "players": "2+",
+    "category": "Group Game",
+    "categories": [
+      "Children's Game",
+      "Group Game",
+      "Outdoor Game"
+    ],
+    "regions": [
+      "Punjab"
+    ],
+    "aliases": [
+      "Kokla Chapaki",
+      "Ghodha Chamar Khai"
+    ],
+    "equipment": [
+      "Small cloth (Kokla Chappaki)"
+    ],
+    "rules": [
+      {
+        "game_id": 1008,
+        "players": "2+",
+        "game_name": "Kokla Chappaki",
+        "ruleset_id": 5008,
+        "is_verified": true,
+        "ruleset_name": "D'Source documented version",
+        "winning_condition": "The player who notices the cloth picks it up and chases the seeker, who tries to occupy the vacated place. If the seeker is tagged, the seeker continues; otherwise the other player becomes seeker.",
+        "setup_instructions": "Players sit cross-legged in a circle except for one seeker carrying a small piece of cloth. The seeker moves around the circle, singing, and drops the cloth behind one seated player."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Indian Games – Culture of Play: Types of Games",
+        "game_id": 1008,
+        "game_name": "Kokla Chappaki",
+        "publisher": "D'Source, IDC, IIT Bombay (Seema Periwal and Prof. Ravi Poovaiah)",
+        "source_id": 2,
+        "source_url": "https://www.dsource.in/resource/indian-games/types-games",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "Used for broad classification context."
+      },
+      {
+        "title": "Kokla Chappaki",
+        "game_id": 1008,
+        "game_name": "Kokla Chappaki",
+        "publisher": "D'Source, IDC, IIT Bombay (Seema Periwal and Prof. Ravi Poovaiah)",
+        "source_id": 10,
+        "source_url": "https://www.dsource.in/resource/indian-games/outdoor-games/kokla-chappaki",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "Supports Punjab association, cloth equipment and documented circle-play rules."
+      }
+    ],
+    "region": "Punjab"
+  },
+  {
+    "id": 1009,
+    "name": "Pallankuzhi",
+    "description": "A two-player sowing board game played with rows of pits and counters such as shells, seeds or pebbles. Board layouts and rules vary regionally.",
+    "type": "Both",
+    "origin": null,
+    "duration": null,
+    "minimum": 2,
+    "native": "பல்லாங்குழி",
+    "image": "pallankuzhi",
+    "accent": "#8c5a3d",
+    "players": "2",
+    "category": "Strategy Game",
+    "categories": [
+      "Board Game",
+      "Indoor Game",
+      "Strategy Game"
+    ],
+    "regions": [
+      "Kerala"
+    ],
+    "aliases": [
+      "Pallankuzi",
+      "Pallanguli",
+      "Pallakuli",
+      "Ali Guli Mane"
+    ],
+    "equipment": [
+      "Pallankuzhi board",
+      "Sowing counters"
+    ],
+    "rules": [
+      {
+        "game_id": 1009,
+        "players": "2",
+        "game_name": "Pallankuzhi",
+        "ruleset_id": 5009,
+        "is_verified": true,
+        "ruleset_name": "D'Source documented version",
+        "winning_condition": "Captures occur in the documented version when the final counter reaches a pit before an empty pit; a four-counter capture is also described. A round ends when no counters remain. The source documents multi-round variants, so no single universal match winner is asserted here.",
+        "setup_instructions": "Use a rectangular board with two rows of seven pits. The cited common setup places six counters in each pit. A player picks up counters from one pit and sows them one by one in an anti-clockwise direction, continuing according to the local rules."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Fit India School Week – Revised Circular 71/2019, Annexure A: Indigenous Games",
+        "game_id": 1009,
+        "game_name": "Pallankuzhi",
+        "publisher": "Central Board of Secondary Education",
+        "source_id": 1,
+        "source_url": "https://cbseacademic.nic.in/web_material/Circulars/2019/71_Circular_2019.pdf",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "CBSE Annexure A lists Pallanguzhi under Kerala."
+      },
+      {
+        "title": "Indian Games – Culture of Play: Types of Games",
+        "game_id": 1009,
+        "game_name": "Pallankuzhi",
+        "publisher": "D'Source, IDC, IIT Bombay (Seema Periwal and Prof. Ravi Poovaiah)",
+        "source_id": 2,
+        "source_url": "https://www.dsource.in/resource/indian-games/types-games",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "Used for broad classification context."
+      },
+      {
+        "title": "Pallankuzi",
+        "game_id": 1009,
+        "game_name": "Pallankuzhi",
+        "publisher": "D'Source, IDC, IIT Bombay (Seema Periwal and Prof. Ravi Poovaiah)",
+        "source_id": 11,
+        "source_url": "https://www.dsource.in/resource/indian-games/board-games/pallankuzi",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "Supports board layout, counters, common setup, sowing and capture rules."
+      },
+      {
+        "title": "Pallanguzhi – Ancient Indian Boardgames: Digital Documentation",
+        "game_id": 1009,
+        "game_name": "Pallankuzhi",
+        "publisher": "Ancient Indian Boardgames Archive / Gautam Sen Memorial Boardgames Museum",
+        "source_id": 16,
+        "source_url": "https://www.indiaboardgamesarchive.in/omekas/s/ancientindianboardgames/item/6459",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "Supports additional alternative titles, regional forms and the note that board layouts and rules vary by region."
+      }
+    ],
+    "region": "Kerala"
+  },
+  {
+    "id": 1010,
+    "name": "Adu Puli Attam",
+    "description": "A South Indian two-player strategy board game in which three tigers attempt to capture goats while the goat side tries to block and immobilize the tigers.",
+    "type": "Indoor",
+    "origin": null,
+    "duration": null,
+    "minimum": 2,
+    "native": "ஆடு புலி ஆட்டம்",
+    "image": "adu",
+    "accent": "#a44f45",
+    "players": "2",
+    "category": "Strategy Game",
+    "categories": [
+      "Board Game",
+      "Indoor Game",
+      "Strategy Game"
+    ],
+    "regions": [
+      "Andhra Pradesh",
+      "Karnataka",
+      "Tamil Nadu"
+    ],
+    "aliases": [
+      "Aadu Puli Aatam",
+      "Puli Joodam",
+      "Huli Gatta"
+    ],
+    "equipment": [
+      "Adu Puli Attam board",
+      "Tiger pieces",
+      "Goat pieces"
+    ],
+    "rules": [
+      {
+        "game_id": 1010,
+        "players": "2",
+        "game_name": "Adu Puli Attam",
+        "ruleset_id": 5010,
+        "is_verified": true,
+        "ruleset_name": "D'Source documented version",
+        "winning_condition": "Tigers attempt to capture five or more goats by jumping to an adjacent free position. Goats attempt to surround and immobilize all three tigers. The source describes these as the respective winning objectives.",
+        "setup_instructions": "Use a board with 23 intersection points, three tiger pieces and fifteen goat pieces. One tiger begins at the apex and two at the inner positions nearest the apex; goats begin off the board and are placed according to the turn sequence."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Fit India School Week – Revised Circular 71/2019, Annexure A: Indigenous Games",
+        "game_id": 1010,
+        "game_name": "Adu Puli Attam",
+        "publisher": "Central Board of Secondary Education",
+        "source_id": 1,
+        "source_url": "https://cbseacademic.nic.in/web_material/Circulars/2019/71_Circular_2019.pdf",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "CBSE Annexure A supports Tamil Nadu and Andhra Pradesh listings."
+      },
+      {
+        "title": "Indian Games – Culture of Play: Types of Games",
+        "game_id": 1010,
+        "game_name": "Adu Puli Attam",
+        "publisher": "D'Source, IDC, IIT Bombay (Seema Periwal and Prof. Ravi Poovaiah)",
+        "source_id": 2,
+        "source_url": "https://www.dsource.in/resource/indian-games/types-games",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "Used for broad classification context."
+      },
+      {
+        "title": "Adu Puli Attam",
+        "game_id": 1010,
+        "game_name": "Adu Puli Attam",
+        "publisher": "D'Source, IDC, IIT Bombay (Seema Periwal and Prof. Ravi Poovaiah)",
+        "source_id": 12,
+        "source_url": "https://www.dsource.in/resource/indian-games/board-games/adu-puli-attam",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "Supports the two-player format, 23-position board, three tigers, fifteen goats and objectives."
+      }
+    ],
+    "region": "Andhra Pradesh · Karnataka · Tamil Nadu"
+  },
+  {
+    "id": 1011,
+    "name": "Chauka Bara",
+    "description": "A traditional 2–4 player race board game played on a 5×5 grid. Players use cowrie throws to move pawns along a path toward the centre; names and variants differ by region.",
+    "type": "Indoor",
+    "origin": "Historical use is described; exact period not stated in the cited source.",
+    "duration": null,
+    "minimum": 2,
+    "native": "चौका बारा",
+    "image": "chauka",
+    "accent": "#b39345",
+    "players": "2-4",
+    "category": "Board Game",
+    "categories": [
+      "Board Game",
+      "Indoor Game",
+      "Strategy Game"
+    ],
+    "regions": [
+      "Andhra Pradesh",
+      "Karnataka",
+      "Kerala",
+      "Tamil Nadu"
+    ],
+    "aliases": [
+      "Katte Mane",
+      "Pakidakal",
+      "Kavidi Kali",
+      "Ashta Chamma",
+      "Daayam",
+      "Thaayam",
+      "Kanna Duaa"
+    ],
+    "equipment": [
+      "Chauka Bara 5×5 board",
+      "Cowrie shells (movement)",
+      "Chauka Bara pawns"
+    ],
+    "rules": [
+      {
+        "game_id": 1011,
+        "players": "2-4",
+        "game_name": "Chauka Bara",
+        "ruleset_id": 5011,
+        "is_verified": true,
+        "ruleset_name": "D'Source documented version",
+        "winning_condition": "A pawn landing on an opponent's occupied square sends that pawn back to the start. The first player to move all their pawns to the innermost square wins. The source records regional names and variants.",
+        "setup_instructions": "Use a 5×5 board, four pawns per player and four cowries to determine movement. Players move pawns along the described path; the middle square and middle square on each edge are safe places."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Fit India School Week – Revised Circular 71/2019, Annexure A: Indigenous Games",
+        "game_id": 1011,
+        "game_name": "Chauka Bara",
+        "publisher": "Central Board of Secondary Education",
+        "source_id": 1,
+        "source_url": "https://cbseacademic.nic.in/web_material/Circulars/2019/71_Circular_2019.pdf",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "CBSE Annexure A lists Chowka Bara under Karnataka."
+      },
+      {
+        "title": "Indian Games – Culture of Play: Types of Games",
+        "game_id": 1011,
+        "game_name": "Chauka Bara",
+        "publisher": "D'Source, IDC, IIT Bombay (Seema Periwal and Prof. Ravi Poovaiah)",
+        "source_id": 2,
+        "source_url": "https://www.dsource.in/resource/indian-games/types-games",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "Used for broad classification context."
+      },
+      {
+        "title": "Chauka Bara",
+        "game_id": 1011,
+        "game_name": "Chauka Bara",
+        "publisher": "D'Source, IDC, IIT Bombay (Seema Periwal and Prof. Ravi Poovaiah)",
+        "source_id": 13,
+        "source_url": "https://www.dsource.in/resource/indian-games/board-games/chauka-bara",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "Supports board size, player range, cowrie movement, pawns, regional names and winning objective."
+      }
+    ],
+    "region": "Andhra Pradesh · Karnataka · Kerala · Tamil Nadu"
+  },
+  {
+    "id": 1012,
+    "name": "Moksha Patam",
+    "description": "An ancient Indian board game on which the modern Snakes and Ladders game is based. Players move tokens on a numbered board, climbing ladders and descending snakes.",
+    "type": "Indoor",
+    "origin": "Described as ancient; exact date not stated in the cited source.",
+    "duration": null,
+    "minimum": 2,
+    "native": "मोक्ष पतम्",
+    "image": "moksha",
+    "accent": "#6d5d96",
+    "players": "2-4",
+    "category": "Board Game",
+    "categories": [
+      "Board Game",
+      "Indoor Game"
+    ],
+    "regions": [],
+    "aliases": [],
+    "equipment": [
+      "Moksha Patam 10×10 board",
+      "Single die",
+      "Playing tokens"
+    ],
+    "rules": [
+      {
+        "game_id": 1012,
+        "players": "2-4",
+        "game_name": "Moksha Patam",
+        "ruleset_id": 5012,
+        "is_verified": true,
+        "ruleset_name": "D'Source documented version",
+        "winning_condition": "A token landing at a ladder's base climbs; a token landing at a snake's mouth descends to its tail. The first player to reach square 100 wins.",
+        "setup_instructions": "Use a 10×10 board numbered from 1 to 100, one die and player tokens. Players take turns rolling the die and advancing their token by the indicated number of squares."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Indian Games – Culture of Play: Types of Games",
+        "game_id": 1012,
+        "game_name": "Moksha Patam",
+        "publisher": "D'Source, IDC, IIT Bombay (Seema Periwal and Prof. Ravi Poovaiah)",
+        "source_id": 2,
+        "source_url": "https://www.dsource.in/resource/indian-games/types-games",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "Used for broad classification context."
+      },
+      {
+        "title": "Moksha Patam",
+        "game_id": 1012,
+        "game_name": "Moksha Patam",
+        "publisher": "D'Source, IDC, IIT Bombay (Seema Periwal and Prof. Ravi Poovaiah)",
+        "source_id": 14,
+        "source_url": "https://www.dsource.in/resource/indian-games/board-games/moksha-patam",
+        "accessed_on": "2026-11-18",
+        "supporting_information": "Supports the ancient-game description, board size, dice, token movement and winning objective."
+      }
+    ],
+    "region": ""
+  }
+]

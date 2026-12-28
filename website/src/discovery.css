@@ -1,0 +1,110 @@
+@font-face{font-family:"DM Sans";src:url(/fonts/dm-sans-latin-wght-normal.woff2);font-weight:100 1000;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url(/fonts/playfair-display-latin-wght-normal.woff2);font-weight:400 900;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url(/fonts/playfair-display-latin-wght-italic.woff2);font-weight:400 900;font-style:italic;font-display:swap}
+
+.hero{grid-template-columns:46% 51%;gap:3%;min-height:0;padding-block:clamp(56px,6vw,106px)}
+.hero h1{font-size:clamp(44px,5.35vw,90px);line-height:1.04}
+.hero-copy>p{max-width:455px}
+.hero-actions{flex-wrap:wrap;gap:12px 20px}
+.quiz-launch{display:flex;padding:10px 0}
+.quiz-launch:hover{color:var(--terracotta)}
+.featured{background:var(--paper);border:1px solid var(--line);padding:12px;transform:rotate(1.6deg);box-shadow:0 16px 36px #3526151a;min-width:0}
+.feature-image{display:block;position:relative;width:100%;padding:0;border:0;aspect-ratio:1.51;overflow:hidden}
+.feature-image>span,.feature-controls button{display:grid;place-items:center;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:50%;width:42px;height:42px}
+.feature-image>span{position:absolute;right:14px;bottom:14px;z-index:2}
+.feature-caption,.feature-controls{display:flex;align-items:center;gap:8px}
+.feature-caption{justify-content:space-between;padding:15px 8px 5px}
+.feature-caption small{font-weight:700;text-transform:uppercase;font-size:10px;letter-spacing:.15em;color:#52675f}
+.feature-caption strong{display:block;font:600 clamp(20px,2vw,32px) "Playfair Display",serif;overflow-wrap:anywhere}
+.feature-caption strong span{font:400 15px "DM Sans",sans-serif;color:#66766f}
+.feature-controls button:hover,.feature-image:hover>span{background:var(--ink);color:white}
+.art.illustration{display:grid;place-items:center;color:white;font:600 30px "Playfair Display",serif;min-height:0}
+.illustration img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.game-card:hover img,.feature-image:hover img{transform:scale(1.04)}
+.game-card{cursor:pointer}
+.game-number{background:#17372dc9;padding:6px 9px;border-radius:14px}
+.card-tags{flex-wrap:wrap}
+.card-tags .count{display:flex;gap:4px;align-items:center;margin-left:auto}
+.discovery-tools,.size-filter{display:flex;align-items:center;gap:18px}
+.size-filter{gap:6px;font-size:14px;height:50px;border-bottom:1px solid var(--ink)}
+.size-filter input{width:58px;min-width:0;color:inherit;background:none;border:0}
+.group-note{font-size:13px;color:#52675f}
+.section-heading{flex-wrap:wrap;gap:20px}
+.filters{flex-wrap:wrap}
+.search-box input{min-width:0}
+body:has(dialog[open]){overflow:hidden}
+.khel-dialog{margin:auto;border:none;padding:0;color:var(--ink);background:var(--paper);max-width:96vw}
+.khel-dialog::backdrop{background:#0c1f19a6;backdrop-filter:blur(6px)}
+.khel-dialog:not([open]){display:none}
+.game-modal{grid-template-rows:minmax(0,1fr)}
+.game-modal .modal-art{display:flex;flex-direction:column;justify-content:center;gap:14px;background:#f0eddf;min-width:0}
+.game-modal .modal-art .art{height:auto;width:100%;aspect-ratio:1.45}
+.game-modal .modal-edit{position:static;align-self:center;transform:none}
+.watch{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--ink);color:white;padding:15px 12px;text-decoration:none;font-weight:600;font-size:15px}
+.watch:hover{background:#295442}
+.modal-copy{padding:64px 32px 34px;overflow-wrap:anywhere}
+.modal-copy h2{font-size:clamp(32px,4vw,48px)}
+.modal-facts{grid-template-columns:auto 1fr}
+.modal-facts>div:last-child:nth-child(3){grid-column:1/-1}
+.kit{border:0;border-top:1px solid var(--line);padding:14px 0;margin:18px 0}
+.kit legend{padding:0 10px 0 0;font-weight:700}
+.kit legend span{font-weight:400;color:#52675f;font-size:13px;margin-left:8px}
+.kit label{display:flex;align-items:center;gap:8px;cursor:pointer;padding:6px 0;font-size:14px}
+.kit input{width:18px;height:18px;accent-color:var(--ink)}
+.kit input:checked+span{text-decoration:line-through}
+.quiz{padding:42px;width:min(560px,94vw);max-height:90dvh}
+.quiz progress{width:100%;height:8px;accent-color:var(--terracotta)}
+.quiz h2{font:600 30px/1.25 "Playfair Display",serif;outline:none}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choices button,.review-game{border:1px solid var(--line);padding:16px 12px;color:var(--ink);background:transparent;display:flex;align-items:center;justify-content:space-between;gap:5px}
+.choices button:enabled:hover,.review-game:hover{background:#f0eddf}
+.choices button:disabled{cursor:default;opacity:1}
+.choices .right{background:#dcebd9;border-color:#437950}
+.choices .wrong{background:#f5ddd3;border-color:var(--terracotta)}
+.review-game{width:100%;margin:6px 0}
+.quiz .primary-button{margin-top:18px}
+@media(max-width:980px){
+  .hero{grid-template-columns:1fr 1fr;gap:22px}
+  .hero h1{font-size:4.9vw}
+  .hero-copy>p{font-size:15px}
+  .hero-actions{gap:14px;font-size:14px}
+  .hero-actions .primary-button{padding:0 15px;gap:8px}
+  .feature-caption strong span{display:none}
+  .feature-caption{padding:10px 0 0}
+  .discovery-tools{width:100%}
+  .discovery-tools .search-box{width:auto;flex:1;min-width:0}
+}
+@media(max-width:680px){
+  .hero{grid-template-columns:1fr;padding:38px 20px;gap:32px}
+  .hero-copy{margin:auto}
+  .hero h1{font-size:clamp(36px,10vw,58px);margin-bottom:18px}
+  .hero-copy>p{margin-bottom:18px}
+  .featured{padding:8px;transform:none}
+  .feature-caption{padding:8px 4px 4px}
+  .marquee div{min-width:0;font-size:9px;letter-spacing:.08em;gap:10px;padding:0 16px}
+  .marquee div span:last-child,.marquee div i:last-of-type{display:none}
+  .discovery-tools{flex-wrap:wrap;gap:6px}
+  .discovery-tools .search-box{flex-basis:100%}
+  .filters{flex-wrap:nowrap}
+  .game-modal{grid-template-rows:auto auto;max-height:92dvh;height:auto}
+  .game-modal .modal-art{height:auto;padding:12px}
+  .game-modal .modal-art .art{aspect-ratio:1.55}
+  .game-modal .modal-copy{overflow:visible;padding:24px}
+  .modal-facts{grid-template-columns:1fr}
+  .quiz{padding:40px 20px 22px}
+  .quiz h2{font-size:24px}
+  .choices{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .illustration img,.game-card{transition:none;transform:none!important}
+}
+@media(min-width:981px){.nav-actions .menu-button{display:none}}
+.feature-caption>div:first-child{min-width:0}
+.feature-controls{flex-shrink:0}
+.game-modal .modal-copy{min-width:0}
+.art-preview{max-width:220px;aspect-ratio:1.51;width:100%}
+.art-preview .art{font-size:18px;overflow-wrap:anywhere}
+.card-content>p{height:auto;min-height:4.95em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3}
+
+

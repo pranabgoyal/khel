@@ -1,0 +1,33 @@
+.atlas-map .land path{pointer-events:none;stroke:none;fill:#c8d3bc}
+.atlas-map .linked{stroke-width:1.6}
+.field-notes{display:grid;grid-template-columns:44% 1fr;gap:5vw;background:#f0e6d3;padding:68px 5.5vw;align-items:center}
+.field-notes .illustration{aspect-ratio:1.5;height:auto;box-shadow:0 10px 24px #55372122;border:9px solid var(--paper);transform:rotate(-1.5deg)}
+.field-notes h3,.game-note h3,.planner h2{font:600 clamp(32px,3.5vw,54px)/1.08 "Playfair Display",serif;letter-spacing:-.035em;margin:0}
+.field-notes p,.game-note p{line-height:1.65}
+.field-notes a,.game-note a{color:var(--ink);font-size:13px;text-underline-offset:4px}
+.game-note{background:#efe8db;padding:20px;margin-top:16px}
+.game-note h3{font-size:25px}
+.game-note p{font-size:14px}
+.plan-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.plan-actions button,.planner .outline-button{display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;height:46px;font-size:14px}
+.modal-art .outline-button,.modal-art .primary-button{justify-content:center;min-height:42px}
+.game-modal .modal-art{overflow-y:auto;justify-content:safe center}
+.game-modal .modal-art .art{flex-shrink:0}
+dialog.planner{padding:36px;width:min(560px,94vw);max-height:92dvh}
+.planner h2{font-size:34px;overflow-wrap:anywhere}
+.plan-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.plan-fields label{display:grid;gap:4px;font-weight:600;font-size:13px;min-width:0}
+.plan-fields :is(input,textarea,select){font:400 14px 'DM Sans',sans-serif;width:100%;min-width:0;max-width:100%;padding:10px;border:1px solid #c8cbbc;color:var(--ink);background:white}
+.plan-fields .span{grid-column:1/-1}
+.planner h3{font-size:15px}
+.invitation{white-space:pre-wrap;background:#e6ebde;line-height:1.65;padding:15px;overflow-wrap:anywhere;font-size:14px}
+.planner [role=status]{font-size:13px}
+.planner button:disabled{cursor:not-allowed}
+@media(max-width:760px){
+ .field-notes{grid-template-columns:1fr;gap:28px;padding-block:42px}
+ dialog.planner{padding:34px 20px}
+ .plan-fields{grid-template-columns:minmax(0,1fr)}
+ .plan-actions button{flex:1 1 auto}
+}
+.plan-actions .outline-button,.planner .outline-button,.modal-art .outline-button{margin-top:0}
+
