@@ -7,10 +7,6 @@ export default async function handler(req,res) {
   res.setHeader('Cache-Control','no-store')
   const origin=process.env.KHEL_API_ORIGIN
   const secret=process.env.KHEL_PROXY_SECRET
-  if (!origin && !secret) {
-    const {default:app}=await import('../server/app.js')
-    return app(req,res)
-  }
   if (!secret || !/^https:\/\/[a-z0-9-]+\.onrender\.com$/.test(origin))
     return res.status(503).json({error:'API not configured.'})
   const path=req.url

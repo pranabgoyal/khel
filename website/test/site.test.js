@@ -1,3 +1,4 @@
+import handler from '../api/index.js'
 import { requestBackend } from '../server/upstream.js'
 import { summarize } from '../src/metrics.js'
 import { groupSizes, arrange, invitation, calendar } from '../src/organize.js'
@@ -7,7 +8,7 @@ import { artKey, guideFor, fitsGroup, makeQuiz } from '../src/discovery.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
-import { createHmac, randomUUID } from 'node:crypto'
+import { randomUUID } from 'node:crypto'
 import app from '../server/app.js'
 import { filterGames, fetchCatalog } from '../src/catalog.js'
 import { seedGames } from '../server/seedData.js'
@@ -39,6 +40,10 @@ test('saved games combine with trimmed alias and environment filters', () => {
 })
 
 test('admin sessions require configuration and expire on the server', async t => {
+  // Unit tests must never open the caller's configured Atlas database.
+  const mongo = process.env.MONGODB_URI
+  delete process.env.MONGODB_URI
+  t.after(() => { if (mongo) process.env.MONGODB_URI = mongo })
   process.env.ADMIN_PASSWORD = randomUUID()
   delete process.env.SESSION_SECRET
   const server = app.listen(0, '127.0.0.1')
@@ -60,9 +65,35 @@ test('admin sessions require configuration and expire on the server', async t =>
   const cookie = response.headers.get('set-cookie').split(';')[0]
   assert.equal((await status(cookie)).authenticated, true)
   assert.equal((await status(cookie + '.extra')).authenticated, false)
-  const old = 'admin:' + (Date.now() - 43200001)
-  const signature = createHmac('sha256', process.env.SESSION_SECRET).update(old).digest('hex')
-  assert.equal((await status('khel_admin=' + old + '.' + signature)).authenticated, false)
+  assert.match(response.headers.get('content-security-policy'), /frame-ancestors 'none'/)
+  for (const site of ['cross-site','same-site']) {
+    const result=await fetch(url+'logout',{method:'POST',headers:{cookie,'Sec-Fetch-Site':site}})
+    assert.equal(result.status,403)
+  }
+  assert.equal((await status(cookie)).authenticated,true)
+  const second=(await login(process.env.ADMIN_PASSWORD)).headers.get('set-cookie').split(';')[0]
+  assert.notEqual(cookie,second)
+  assert.equal((await fetch(url+'logout',{method:'POST',headers:{cookie}})).status,200)
+  assert.equal((await status(cookie)).authenticated,false)
+  assert.equal((await status(second)).authenticated,true)
+  const future=Date.now()+43200001
+  t.mock.method(Date,'now',()=>future)
+  assert.equal((await status(second)).authenticated,false)
+})
+
+test('an unconfigured Vercel deployment cannot serve the backend directly', async t => {
+  const keys=['KHEL_API_ORIGIN','KHEL_PROXY_SECRET']
+  for (const key of keys) {
+    const value=process.env[key]
+    delete process.env[key]
+    t.after(()=>{ if (value!==undefined) process.env[key]=value })
+  }
+  let status
+  const result=await handler({url:'/api/health'},{
+    setHeader(){},status(code){status=code;return this},json(body){return body}
+  })
+  assert.equal(status,503)
+  assert.equal(result.error,'API not configured.')
 })
 
 test('the hosted API rejects direct access and keeps its health check public', async t => {

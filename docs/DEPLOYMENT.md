@@ -36,10 +36,10 @@ The production service is [khel](https://dashboard.render.com/web/srv-dcpbtel9fd
 | NODE_ENV | production |
 | MONGODB_URI | Private Atlas connection with database name khel |
 | ADMIN_PASSWORD | Website administrator password |
-| SESSION_SECRET | Random admin cookie signing secret |
+| SESSION_SECRET | Random key for hashing admin session tokens |
 | KHEL_PROXY_SECRET | Separate random secret shared with the Vercel function |
 
-Generate independent secrets with a password manager. Keep all credentials out of Git, frontend variables and browser storage. Leave DATABASE_URL unset on Render. Rotate SESSION_SECRET when changing admin access to invalidate existing cookies.
+Generate independent secrets with a password manager. Keep all credentials out of Git, frontend variables and browser storage. Leave DATABASE_URL unset on Render. Rotate SESSION_SECRET when changing admin access to invalidate existing admin sessions.
 
 The free service can sleep after 15 minutes without traffic. Read requests retry while the service starts. Writes are never automatically retried. If a write times out, check the saved record before sending it again.
 
@@ -64,5 +64,20 @@ Vercel builds automatically on pushes to main. Render uses manual deployment. Fo
 - Open Pipeline and run a live request. Check for HTTP 200 and MongoDB. The 18-table schema describes the PostgreSQL coursework model.
 - Direct requests to the Render games endpoint should return 403. Unauthenticated admin requests through Vercel should return 401.
 - From `website`, run `npm run lint`, `npm test` and `npm run test:integration`. The suite exercises registration, bookmarks, quiz history, moderation, catalog edits and deletion on isolated databases.
+
+## 6. Access and release checks
+
+| Visitor | What to check |
+| --- | --- |
+| Guest | Browse games, aggregate favorite counts and approved stories. Private account data and the moderation queue require authentication. Guest favorites and attendance stay in this browser. |
+| Player | Sign up, save a game, sign out and sign in by email. Check the saved game and profile. Another player should see only their own private records. |
+| Administrator | Review submissions and manage games. Confirm that logout ends admin access. The administrator and player logins are independent. |
+
+A player session lasts up to seven days. An admin session lasts up to 12 hours. Logout revokes the corresponding session on the server and clears its HTTP-only cookie. Hosted sessions use different identifiers for players and admins in the Atlas `sessions` collection. Express checks expiry on every authenticated request, even before Atlas removes expired records. Local admin sessions end when Express restarts. Local player sessions persist in PostgreSQL.
+
+1. Before a release, run the checks above and `npm audit`. Review the Git diff for accidentally included credentials, dumps or personal data. Keep GitHub secret scanning and push protection enabled.
+2. After deployment, match the main commit to Vercel and Render. A Vercel deployment missing either proxy setting returns 503 on API requests. Check the production homepage and pipeline, including the browser console and the security headers. A public health response alone does not confirm database connectivity.
+3. Check Atlas network entries against Render's Outbound tab. Remove temporary import access when finished. Keep the website login scoped to this database and cluster. Review owner privileges and disable temporary AI write access when it is no longer needed.
+4. Keep separate private credentials in a password manager. If an admin password has appeared in chat, logs or source control, replace it privately on Render and in the local configuration. Rotate the admin session key too. Redeploy Render and restart the local server, then verify login and logout. Vercel needs neither the admin password nor the Atlas connection string.
 
 For use beyond the college demonstration, plan for email verification, account recovery, a shared rate limiter and a user data retention policy.

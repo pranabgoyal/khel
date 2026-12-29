@@ -23,7 +23,7 @@ This configuration is machine-specific. Never run initdb, the coursework rebuild
 - The editor assigns stable IDs on the server. The original 1001–1012 IDs remain intact. Guest bookmarks use local storage. Signed-in members save bookmarks in PostgreSQL public.favorite or the MongoDB member document. Switching between unrelated catalogs can produce ID collisions.
 - Use a middle dot between regions and commas between aliases, equipment and additional categories. Existing linked metadata survives ordinary edits. New region names default to Cultural Region with association Website entry. Review classifications in PostgreSQL when adding new states or union territories.
 - PostgreSQL stores the players display label separately from numerical player limits. Rules, sources, duration, origin and numerical limits remain managed in SQL. Seed artwork and native names are used when the ID and name match and no custom values exist.
-- DELETE follows the schema's cascades, including rules, source links, reviews and favorites. Admin sessions last 12 hours. Changing SESSION_SECRET invalidates existing sessions.
+- DELETE follows the schema's cascades, including rules, source links, reviews and favorites. Admin sessions last up to 12 hours. Changing SESSION_SECRET invalidates existing admin sessions.
 - MongoDB seeding is separate. Preview with `npm run seed:mongo -- --dry-run`. Run `npm run seed:mongo` to add missing IDs. Only use `npm run seed:mongo -- --refresh` to overwrite matching seed fields intentionally.
 
 ## Verification
@@ -65,7 +65,8 @@ Open /#pipeline for a classroom walkthrough. Select the active database stage fo
 
 - Run `npm ci` after dependency changes. Restart Express after changing server code or secrets. Rebuilding dist alone updates only the client.
 - The login endpoint limits unsuccessful requests to 10 per 15 minutes per client IP within one Express process. For public multi-instance deployments, configure shared throttling or a platform-level limit and verify the hosting proxy configuration. A process restart resets in-memory counters.
-- Logout clears the browser cookie. Sessions are stateless and expire in 12 hours. Rotate SESSION_SECRET to invalidate all existing cookies. Individual session revocation would need server-side state.
+- Admin logout revokes that session on the server and clears the cookie. Render stores keyed token hashes in the Atlas sessions collection. The local PostgreSQL website keeps admin sessions in memory until logout, expiry or restart. Member sessions use the active database and survive restarts.
+- The development API and the offline launcher listen only on this computer. Vercel requires both proxy settings. See the [access and release checks](../docs/DEPLOYMENT.md#6-access-and-release-checks).
 - The SQL demo scripts use three fixed test identities and known demo passwords. Use a disposable database for demonstrations. The setup and cleanup scripts check each exact identity before removal. A conflicting real account should be investigated, not deleted.
 - The editor overwrites the submitted fields. Avoid simultaneous editing of the same record until conflict detection is added. Before using the editor with new import formats, check for literal commas in aliases, categories and equipment, which the form treats as list separators.
 

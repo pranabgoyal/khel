@@ -2,7 +2,7 @@
 
 [Open the live website](https://khel-mauve.vercel.app/) · [Try a live database request](https://khel-mauve.vercel.app/#pipeline)
 
-Khel is a React and Express catalog of Indian traditional games. The local coursework version uses PostgreSQL with **18 tables**. Vercel serves the public website, the `khel` service on Render runs the Express API and MongoDB Atlas stores the hosted data. See the [deployment guide](docs/DEPLOYMENT.md).
+Khel is a React and Express catalog of Indian traditional games. The local coursework version uses PostgreSQL with **18 tables**. Vercel serves the public website, the `khel` service on Render runs the Express API and MongoDB Atlas stores the hosted data. See the [deployment guide](docs/DEPLOYMENT.md) and [access and release checks](docs/DEPLOYMENT.md#6-access-and-release-checks).
 
 On a fresh clone, install Node.js 24, open `website`, run `npm ci`, then `npm run build`. Configure one database as described in the [website guide](website/README.md). Use `npm run dev` for local development. A clone does not contain credentials or the original local database.
 

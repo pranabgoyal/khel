@@ -55,19 +55,30 @@ async function checkMembers(source) {
   await call('community/logout',200,'POST',{})
   cookie=firstCookie
   await call('community/me',401)
+  await call('community/login',401,'POST',{...person,password:randomUUID()})
   const second=await call('community/register',200,'POST',{...person,username:'second',email:'second@example.com'})
   assert.deepEqual(second.saved,[])
   assert.deepEqual(second.entries,[])
+  assert.deepEqual(second.history,[])
+  assert.equal(second.region,'')
+  await call('community/queue/'+author.entries[0].id,401,'PUT',{status:'approved'})
   await call('auth/login',200,'POST',{password:process.env.ADMIN_PASSWORD})
   await call('community/queue/'+author.entries[0].id,200,'PUT',{status:'approved'})
-  assert.equal((await call('community/stories'))[0].story,entry.story)
+  const [story]=await call('community/stories')
+  assert.equal(story.story,entry.story)
+  assert.deepEqual(Object.keys(story).sort(),['game_id','id','kind','reference','region','story'])
+  await call('community/queue/'+author.entries[0].id,200,'PUT',{status:'rejected'})
+  assert.deepEqual(await call('community/stories'),[])
   const account=await call('community/login',200,'POST',person)
   assert.equal(account.digest,undefined)
   assert.equal(account.salt,undefined)
   assert.equal(account.region,'Punjab')
   assert.deepEqual(account.saved,[1003])
   assert.equal(account.history[0].score,3)
-  assert.equal(account.entries[0].status,'approved')
+  assert.equal(account.entries[0].status,'rejected')
+  assert.equal(account.email,undefined)
+  const byEmail=await call('community/login',200,'POST',{...person,username:person.email})
+  assert.deepEqual(byEmail.saved,[1003])
   console.log(source+' accounts, isolation, favorites, quiz history and moderation passed')
 }
 async function crud() {
@@ -100,7 +111,11 @@ async function crud() {
   await call(path, 404, 'DELETE')
   await call(path, 404, 'PUT', game)
   await call('games/' + second.id, 200, 'DELETE')
+  const oldAdmin=cookie
   await call('auth/logout', 200, 'POST')
+  assert.equal((await call('auth/status')).authenticated, false)
+  cookie=oldAdmin
+  await call('community/queue',401)
   assert.equal((await call('auth/status')).authenticated, false)
   console.log('Auth, input validation, concurrent creation, updates and deletion passed')
 }
@@ -176,7 +191,13 @@ try {
   assert.equal((await call('games/1001')).name, game.name)
   seed('--refresh')
   assert.equal((await call('games/1001')).name, 'Aankh Micholi')
+  await mongoose.connection.db.collection('games').updateOne({id:1001},{$set:{internalNote:'private','rules.0.internalNote':'private'}})
   const hosted=await call('games')
+  for(const item of [hosted[0],await call('games/1001')]) {
+    assert.equal(item._id,undefined)
+    assert.equal(item.internalNote,undefined)
+    assert.equal(item.rules[0].internalNote,undefined)
+  }
   for (const field of ['categories','regions','sources','rules','aliases','equipment'])
     assert.equal(hosted.flatMap(g=>g[field]).length,games.flatMap(g=>g[field]).length,field)
   await checkMembers('MongoDB')

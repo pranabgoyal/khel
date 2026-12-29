@@ -1,3 +1,4 @@
+import { isAdmin, issueAdmin, revokeAdmin, sessionLifetime } from './adminSessions.js'
 import { community } from './community.js'
 import dotenv from 'dotenv'
 dotenv.config({ path: ['.env.local', '.env'] })
@@ -12,6 +13,16 @@ import { InputError, gameId, validateGame } from './validate.js'
 
 const app = express()
 app.disable('x-powered-by')
+app.use((_req, res, next) => {
+  res.set({
+    'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+    'Permissions-Policy': 'camera=(), microphone=(), geolocation=()'
+  })
+  next()
+})
 // Vercel replaces X-Forwarded-For at the edge. Local Express has no proxy.
 // Use the client address for both admin and member rate limits.
 if (process.env.VERCEL === '1' || process.env.KHEL_PROXY_SECRET) app.set('trust proxy', 1)
@@ -30,36 +41,15 @@ app.use('/api', (req,res,next) => {
 })
 app.use('/api', (req, res, next) => {
   res.set('Cache-Control', 'no-store')
-  res.set('X-Content-Type-Options', 'nosniff')
-  if (!['GET','HEAD','OPTIONS'].includes(req.method) && req.get('Sec-Fetch-Site') === 'cross-site')
+  if (!['GET','HEAD','OPTIONS'].includes(req.method) && ['cross-site', 'same-site'].includes(req.get('Sec-Fetch-Site')))
     return res.status(403).json({ error: 'Cross-site changes are not allowed.' })
   next()
 })
 app.use(express.json({ limit: '1mb' }))
 app.use(cookieParser())
 
-const sessionLifetime = 12 * 60 * 60 * 1000
-
-function sign(value) {
-  const secret = process.env.SESSION_SECRET
-  return crypto.createHmac('sha256', secret).update(value).digest('hex')
-}
-
-function isAdmin(req) {
-  const cookie = req.cookies?.khel_admin
-  if (!process.env.SESSION_SECRET || !process.env.ADMIN_PASSWORD) return false
-  if (typeof cookie !== 'string' || !/^admin:[0-9]{13}\.[a-f0-9]{64}$/.test(cookie)) return false
-  const age = Date.now() - Number(cookie.slice(6, 19))
-  if (age < 0 || age >= sessionLifetime) return false
-  const [value, signature] = cookie.split('.')
-  const expected = sign(value)
-  const actualBuffer = Buffer.from(signature)
-  const expectedBuffer = Buffer.from(expected)
-  return actualBuffer.length === expectedBuffer.length && crypto.timingSafeEqual(actualBuffer, expectedBuffer)
-}
-
-function requireAdmin(req, res, next) {
-  if (!isAdmin(req)) return res.status(401).json({ error: 'Admin login required' })
+async function requireAdmin(req, res, next) {
+  if (!await isAdmin(req)) return res.status(401).json({ error: 'Admin login required' })
   next()
 }
 
@@ -73,7 +63,7 @@ const loginLimit = rateLimit({
   message: { error: 'Too many login attempts. Please try again in 15 minutes.' }
 })
 
-app.post('/api/auth/login', loginLimit, (req, res) => {
+app.post('/api/auth/login', loginLimit, async (req, res) => {
   const password = req.body?.password
   const expected = process.env.ADMIN_PASSWORD
   if (!expected || !process.env.SESSION_SECRET) return res.status(503).json({ error: 'Admin access is not configured' })
@@ -83,8 +73,7 @@ app.post('/api/auth/login', loginLimit, (req, res) => {
   const matches = passwordBuffer.length === expectedBuffer.length && crypto.timingSafeEqual(passwordBuffer, expectedBuffer)
   if (!matches) return res.status(401).json({ error: 'Incorrect password' })
 
-  const value = `admin:${Date.now()}`
-  const token = `${value}.${sign(value)}`
+  const token = await issueAdmin(req)
   res.cookie('khel_admin', token, {
     httpOnly: true,
     sameSite: 'lax',
@@ -95,12 +84,13 @@ app.post('/api/auth/login', loginLimit, (req, res) => {
   res.json({ ok: true })
 })
 
-app.post('/api/auth/logout', (_req, res) => {
+app.post('/api/auth/logout', async (req, res) => {
+  await revokeAdmin(req)
   res.clearCookie('khel_admin', { path: '/' })
   res.json({ ok: true })
 })
 
-app.get('/api/auth/status', (req, res) => res.json({ authenticated: isAdmin(req) }))
+app.get('/api/auth/status', async (req, res) => res.json({ authenticated: await isAdmin(req) }))
 
 function store() {
   return process.env.DATABASE_URL ? postgres : mongo
