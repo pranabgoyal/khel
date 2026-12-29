@@ -55,6 +55,6 @@
 @media(max-width:760px){
  .relations{flex-direction:column}
  .relations div{width:100%}
- .flow{padding:12px;gap:4px;justify-content:center;font-size:12px}
- .flow svg{width:12px}
+ .flow{flex-direction:column;flex-wrap:nowrap;padding:16px;gap:4px;font-size:14px}
+ .flow svg{width:16px;height:16px;transform:rotate(90deg)}
 }

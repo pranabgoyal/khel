@@ -7,7 +7,7 @@ Vercel serves React and forwards same-origin API requests to Express on Render. 
 ## 1. Set up Atlas
 
 1. Create an Atlas project and a cluster. Create a dedicated database user with `readWrite` only on the `khel` database. Use a randomly generated password distinct from the website admin password.
-2. In Render, open the API service and select Connect → Outbound. In Atlas, allow the listed regional IP ranges. These ranges are shared with other Render customers, so the database login is still required. Keep the access list restricted. Visitors and administrators use the website from any network. Only direct database connections need an allowed IP. For a local import, temporarily allow the importing computer's public IP.
+2. In Render, open the `khel` service and select Connect → Outbound. In Atlas, allow the listed regional IP ranges. These ranges are shared with other Render customers, so the database login is still required. Keep the access list restricted. Visitors and administrators use the website from any network. Only direct database connections need an allowed IP. For a local import, temporarily allow the importing computer's public IP.
 3. Choose **Connect → Drivers → Node.js**. Use the supplied URI with the database name `khel` before the question mark. URL-encode special characters in the credentials. Keep the URI private.
 4. In `website/.env.local`, add one line with `MONGODB_URI=` followed by that URI. Leave the existing PostgreSQL settings on the configured PC intact. The seed command reads only MONGODB_URI. The normal local site continues to prefer DATABASE_URL.
 
@@ -28,7 +28,7 @@ Only public catalog data is included. Hosted users start with new accounts. No l
 
 ## 3. Run Express on Render
 
-The production service is `khel-api` in Singapore. Use the free Node web service with the GitHub repository, branch `main`, root `website`, build command `npm ci --omit=dev`, start command `node server/index.js` and health path `/api/health`.
+The production service is [khel](https://dashboard.render.com/web/srv-dcpbtel9fdbs73bbfk80) in Singapore. Use the free Node web service with the GitHub repository, branch `main`, root `website`, build command `npm ci --omit=dev`, start command `node server/index.js` and health path `/api/health`.
 
 | Render setting | Purpose |
 | --- | --- |
@@ -49,12 +49,14 @@ Use `pranabgoyal/khel`, branch `main`, root `website`, Vite, Node 24, build comm
 
 | Variable | Value |
 | --- | --- |
-| KHEL_API_ORIGIN | https://khel-api.onrender.com |
+| KHEL_API_ORIGIN | The HTTPS URL shown on the Render `khel` service, without a trailing slash |
 | KHEL_PROXY_SECRET | The same private proxy secret as on Render |
+
+Render keeps the assigned hostname when a service is renamed. Copy the URL from the dashboard instead of deriving it from the service name. The public link remains [khel-mauve.vercel.app](https://khel-mauve.vercel.app/).
 
 The function in `api/index.js` forwards API calls to the configured backend. Cookies remain on the website domain. Direct Render API calls require the proxy secret, except for the health check. Public catalog reads are available to every visitor. Admin edits and moderation require a separate authenticated admin session.
 
-Vercel builds automatically on pushes to main. Render uses manual deployment. For backend changes, use **Manual Deploy → Deploy latest commit** in the Render dashboard, then verify both services. After updating secrets, redeploy each affected service.
+Vercel builds automatically on pushes to main. Render uses manual deployment. For backend changes, use **Manual Deploy → Deploy latest commit** on the `khel` service in the Render dashboard, then verify both services. After updating secrets, redeploy each affected service.
 
 ## 5. Verify the deployment
 

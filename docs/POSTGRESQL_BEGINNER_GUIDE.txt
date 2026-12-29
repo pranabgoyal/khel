@@ -492,15 +492,32 @@ Security definer: Routine executes through controlled owner privileges.
 
 26. Website walkthrough
 -----------------------
-Open the Pipeline page and select a game. React requests its record from
-Express. The API reads PostgreSQL and returns JSON. The website can use
-local illustrations and labels when game display fields are blank.
+Open Pipeline, select a game and choose Run request. On the configured PC,
+React calls the local Express API. PostgreSQL joins the game and its related
+records. Express returns the result as JSON. The website supplies local
+illustrations and labels when game display fields are blank.
 
-A signed-in member saves a game in public.favorite. Its two-column primary
+Locally, a member saves a game in public.favorite. Its two-column primary
 key prevents duplicate bookmarks. A guest saves games in the browser.
 The website uses a separate administrator login for catalog edits.
 After validation, the API writes related changes in a transaction. A failed
 transaction rolls back. Successful changes survive a website restart.
 
-To check the live connection without editing data, run npm run db:check
+To check the local database without editing data, run npm run db:check
 from website. Run npm run test:integration for a disposable test setup.
+
+27. Hosted website
+-------------------
+Open https://khel-mauve.vercel.app/#pipeline and select Deployment.
+GitHub stores the source code. Vercel builds the React website and forwards
+API requests to the khel service on Render. Express runs there and connects
+to MongoDB Atlas. A successful live read shows HTTP 200 and MongoDB.
+
+The hosted catalog stores rules and references inside each game document.
+Signed-in members save favorites in their member documents. The PostgreSQL
+coursework model has 18 tables and remains independent of the hosted data.
+The same game ID lets you compare both versions without moving private data.
+
+Visitors use the Vercel website. Admin edits require a separate login.
+Only the hosted API needs the Atlas credentials. The deployment guide
+explains how to update the service and verify the connection.

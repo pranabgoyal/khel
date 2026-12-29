@@ -15,21 +15,24 @@ const sqlSteps = [
     'An admin submits a signed cookie and validated fields. The server uses a pooled connection and parameterized SQL. A failed edit rolls back all related changes. A trigger rejects a game name that belongs to another game as an alias.',
     'PUT /api/games/:id\n  → requireAdmin → requireEditor → validateGame\n  → BEGIN → UPDATE game → sync links\n  → COMMIT on success / ROLLBACK on error'],
   [Cloud,'Deployment','Local and hosted versions','vercel.json and api/index.js',
-    'The local Express server reads the PostgreSQL coursework database. The public site uses Vercel for React, Render for Express and MongoDB Atlas for storage. Changes stay in the database where they were made.',
-    'Local → Express → PostgreSQL\nHosted → Vercel → Render → Atlas\n\nLocal settings (names only)\nDATABASE_URL · ADMIN_PASSWORD · SESSION_SECRET']
+    'The local Express server reads the PostgreSQL coursework database. Vercel serves the public site and forwards requests to the khel service on Render. That service runs Express and stores hosted data in MongoDB Atlas. The two databases are independent.',
+    'Local → Express → PostgreSQL\nHosted → Vercel → Render (khel) → Atlas\n\nLocal settings (names only)\nDATABASE_URL · ADMIN_PASSWORD · SESSION_SECRET']
 ]
 
 const mongoSteps = [
-  ...sqlSteps.slice(0,2),
+  sqlSteps[0],
+  [Server,'Express','Route the hosted request','api/index.js and server/app.js',
+    'The browser calls the website’s API. Vercel forwards the request to the khel service on Render. Express checks the proxy key, validates the game ID and looks up the game in MongoDB Atlas.',
+    'GET /api/games/:id\n  → Vercel function\n  → Render (khel) → Express\n  → mongo.get(id) → JSON or 404'],
   [Database,'MongoDB','Read a game document','server/Game.js and server/mongoStore.js',
     'Each game document holds its regions, categories, aliases, equipment, rules and sources. Mongoose looks up the indexed game ID. Member accounts and contributions live in separate collections.',
     'Game.findOne({ id }).lean()'],
   [Layers,'Admin writes','Update the catalog','server/app.js and server/mongoStore.js',
     'Express checks the signed administrator cookie and validates the submitted fields. MongoDB updates the matching game document and returns the saved record.',
-    'PUT /api/games/:id\\n  → requireAdmin → validateGame\\n  → Game.findOneAndUpdate(...)'],
+    'PUT /api/games/:id\n  → requireAdmin → validateGame\n  → Game.findOneAndUpdate(...)'],
   [Cloud,'Deployment','How Khel is hosted','vercel.json and api/index.js',
-    'Vercel builds the React site from GitHub. Its server function sends requests to Express on Render using a private key. Render connects to MongoDB Atlas with a login restricted to the Khel database.',
-    'Browser → Vercel → /api → Render → Atlas\\n\\nServer settings (names only)\\nMONGODB_URI · ADMIN_PASSWORD · SESSION_SECRET']
+    'Vercel builds the React site from GitHub. The khel service on Render runs Express in Singapore and uses a database login restricted to khel. Visitors use the Vercel link from any network. Atlas allows the service’s outbound IP ranges.',
+    'GitHub (main) → Vercel build\nBrowser → Vercel /api\n  → Render (khel) → MongoDB Atlas\n  ← JSON response ← Express']
 ]
 
 export default function Pipeline({games, source}) {
@@ -61,9 +64,11 @@ export default function Pipeline({games, source}) {
     <h1>How Khel works</h1>
     <p>{mongo ? 'MongoDB stores the website data as documents. The PostgreSQL coursework design below has 18 tables.' : 'The PostgreSQL design uses 18 tables, 90 columns and 20 foreign keys. Select a stage to follow a game request.'}</p>
     <div className="flow" aria-label={mongo ? 'MongoDB read path' : 'PostgreSQL read path'}>
-      <span>React</span><ArrowRight/><span>HTTP GET</span><ArrowRight/><span>Express</span><ArrowRight/><span>{mongo?'Mongoose':'SQL via pg'}</span><ArrowRight/><span>{mongo?'MongoDB':'PostgreSQL'}</span>
+      <span>React</span><ArrowRight/>
+      {mongo ? <><span>Vercel /api</span><ArrowRight/><span>Render (khel)</span><ArrowRight/><span>Express</span><ArrowRight/><span>MongoDB Atlas</span></>
+        : <><span>HTTP GET</span><ArrowRight/><span>Express</span><ArrowRight/><span>SQL via pg</span><ArrowRight/><span>PostgreSQL</span></>}
     </div>
-    <p className="return-path">Return path · {mongo ? "Documents" : "Rows"} → Express JSON response → React game cards</p>
+    <p className="return-path">Return path · {mongo ? 'Atlas document → Express → Vercel → React game cards' : 'Rows → Express JSON response → React game cards'}</p>
     <div className="stages">{steps.map(([Icon,label],i)=><button key={label} aria-pressed={i===stage} onClick={()=>setStage(i)}>
       <Icon size={23}/><small>0{i+1}</small>{label}
     </button>)}</div>

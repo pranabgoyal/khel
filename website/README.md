@@ -37,7 +37,7 @@ Run from website.
 
 The integration command builds the production client and launches temporary databases and a headless Chrome browser. It sets its own targets and credentials. Windows x64 installs PostgreSQL 17 binaries as an optional package. Elsewhere set PG_BIN to a PostgreSQL binary directory with initdb, pg_ctl and pgcrypto installed. Run as a non-root user. Install Chrome or set CHROME_CHANNEL to a supported installed browser channel. The MongoDB test downloads and caches a server binary on its first run.
 
-The suite runs scripts 00–14 and the one-file SQL build in disposable databases. It checks both build paths, transaction demos, test account isolation, the unmigrated schema, migration repeatability, the editor role and browser workflows. It never needs the live password. For production follow the [Vercel, Render and Atlas guide](../docs/DEPLOYMENT.md). Database credentials belong on Render. Localhost URLs only work locally.
+The suite runs scripts 00–14 and the one-file SQL build in disposable databases. It checks both build paths, transaction demos, test account isolation, the unmigrated schema, migration repeatability, the editor role and browser workflows. It never needs the live password. For production follow the [Vercel, Render and Atlas guide](../docs/DEPLOYMENT.md). The hosted Express API runs on the `khel` service in Render. Only the backend needs the Atlas credentials. Localhost URLs only work locally.
 
 ## Frontend and media
 
@@ -59,7 +59,7 @@ The atlas shows linked places only. Unlinked areas form a noninteractive silhoue
 
 Open /#analytics to rank game detail opens, recorded sessions or attendances. Group totals count repeat participants each time. Session logs and detail opens are local to this browser (khel.activity.v1) and exclude missing game IDs. Regional counts derive from the active catalog. With PostgreSQL, GET /api/games can also expose aggregate favorites and approved review counts from vw_game_popularity. MongoDB aggregates member favorites. Approved review counts come from PostgreSQL only. They are distinct from browser bookmarks.
 
-Open /#pipeline for a classroom walkthrough. Select the active database stage for a simplified query, choose a game and run the live read. The request uses the existing read-only GET endpoint. Response timing includes network and JSON parsing. Show the junction table diagram and the admin transaction path, then review the proposed deployment. No secrets, arbitrary SQL input, deployment or schema migration are required for this demo.
+Open /#pipeline for a classroom walkthrough. Select the active database stage for a simplified query, choose a game and run the live read. The request uses the existing read-only GET endpoint. Response timing includes network and JSON parsing. Show the junction table diagram and the admin transaction path, then open Deployment to compare local PostgreSQL with the hosted route through Vercel, Render (`khel`) and MongoDB Atlas. No secrets, arbitrary SQL input, deployment or schema migration are required for this demo.
 
 ## Operational checks
 
