@@ -1,15 +1,17 @@
-# Deploy Khel with MongoDB Atlas and Vercel
+# Khel deployment
 
-GitHub stores the project files. Vercel builds the React site and serves the Express API. Atlas holds the hosted data. The PostgreSQL installation on the original PC stays independent.
+[Open Khel](https://khel-mauve.vercel.app/) or [inspect a live request](https://khel-mauve.vercel.app/#pipeline).
+
+Vercel serves React and forwards same-origin API requests to Express on Render. Render connects to MongoDB Atlas. The PostgreSQL installation on the original PC stays independent.
 
 ## 1. Set up Atlas
 
 1. Create an Atlas project and a cluster. Create a dedicated database user with `readWrite` only on the `khel` database. Use a randomly generated password distinct from the website admin password.
-2. Add your current public IP to the Atlas IP access list for the initial import. For hosting, allow the outbound IP addresses of the Vercel functions. Vercel uses dynamic outbound addresses by default. Fixed egress is a paid option. If it is unavailable, use a backend with controlled egress or a supported private connection. Do not assume the GitHub or PC address covers Vercel.
+2. In Render, open the API service and select Connect → Outbound. In Atlas, allow the listed regional IP ranges. These ranges are shared with other Render customers, so the database login is still required. Keep the access list restricted. Visitors and administrators use the website from any network. Only direct database connections need an allowed IP. For a local import, temporarily allow the importing computer's public IP.
 3. Choose **Connect → Drivers → Node.js**. Use the supplied URI with the database name `khel` before the question mark. URL-encode special characters in the credentials. Keep the URI private.
 4. In `website/.env.local`, add one line with `MONGODB_URI=` followed by that URI. Leave the existing PostgreSQL settings on the configured PC intact. The seed command reads only MONGODB_URI. The normal local site continues to prefer DATABASE_URL.
 
-See [Atlas connections](https://www.mongodb.com/docs/atlas/connect-to-database-deployment/) and [Vercel static outbound addresses](https://vercel.com/docs/networking/static-ips).
+See [Atlas connections](https://www.mongodb.com/docs/atlas/connect-to-database-deployment/) and [Render outbound IP ranges](https://render.com/docs/outbound-ip-addresses).
 
 ## 2. Load the catalog once
 
@@ -24,25 +26,41 @@ Check that the target is the intended database before the second command. The im
 
 Only public catalog data is included. Hosted users start with new accounts. No local credentials, sessions, personal histories or private stories are uploaded. The website creates member, session, activity, contribution and counter collections as needed. Guest bookmarks, attendance and local analytics remain in the browser. SQL report views and approved review counts remain specific to the local coursework version.
 
-## 3. Import from GitHub
+## 3. Run Express on Render
 
-In [Vercel](https://vercel.com/new), import `pranabgoyal/khel`. Use the production branch `main`, root directory `website`, Vite preset, Node.js 24, build command `npm run build` and output directory `dist`. The function entry is `api/index.js` and the project includes `vercel.json`. Do not run the Windows launcher on Vercel.
+The production service is `khel-api` in Singapore. Use the free Node web service with the GitHub repository, branch `main`, root `website`, build command `npm ci --omit=dev`, start command `node server/index.js` and health path `/api/health`.
 
-Set the following [server environment variables](https://vercel.com/docs/environment-variables) as sensitive values for Production. Keep preview deployments isolated from production data.
-
-| Name | Value |
+| Render setting | Purpose |
 | --- | --- |
-| MONGODB_URI | The private Atlas connection URI including /khel |
-| ADMIN_PASSWORD | The chosen website administrator password |
-| SESSION_SECRET | A separate random value used to sign admin cookies |
+| NODE_VERSION | 24 |
+| NODE_ENV | production |
+| MONGODB_URI | Private Atlas connection with database name khel |
+| ADMIN_PASSWORD | Website administrator password |
+| SESSION_SECRET | Random admin cookie signing secret |
+| KHEL_PROXY_SECRET | Separate random secret shared with the Vercel function |
 
-Do not set `DATABASE_URL` or `KHEL_LOCAL_POSTGRES` on Vercel. Never use a `VITE_` prefix for these secrets. Generate a session secret privately with `node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"`. Rotate the secret when changing admin access to invalidate existing admin cookies. Redeploy after environment changes.
+Generate independent secrets with a password manager. Keep all credentials out of Git, frontend variables and browser storage. Leave DATABASE_URL unset on Render. Rotate SESSION_SECRET when changing admin access to invalidate existing cookies.
 
-## 4. Verify the deployment
+The free service can sleep after 15 minutes without traffic. Read requests retry while the service starts. Writes are never automatically retried. If a write times out, check the saved record before sending it again.
 
-- Check that `/api/games` returns the catalog with the response header `X-Catalog-Source: MongoDB`. A working homepage alone can be the read-only fallback.
-- Open `/#pipeline` and run a live request. Check for HTTP 200 and MongoDB. The 18-table diagram describes the PostgreSQL coursework model.
-- Check a game’s rules, sources and video. Create a test member, save a favorite, sign out and sign back in. Submit a contribution, then sign in as administrator and review the queue.
-- Confirm records remain after a redeploy. If the API is unavailable, check network access, the database name and credentials before reseeding.
+## 4. Connect Vercel to GitHub
 
-For a public launch beyond classroom use, plan email verification, recovery, shared rate limits across serverless instances and a user data retention policy.
+Use `pranabgoyal/khel`, branch `main`, root `website`, Vite, Node 24, build command `npm run build` and output directory `dist`. Set only these two sensitive production variables on Vercel.
+
+| Variable | Value |
+| --- | --- |
+| KHEL_API_ORIGIN | https://khel-api.onrender.com |
+| KHEL_PROXY_SECRET | The same private proxy secret as on Render |
+
+The function in `api/index.js` forwards API calls to the configured backend. Cookies remain on the website domain. Direct Render API calls require the proxy secret, except for the health check. Public catalog reads are available to every visitor. Admin edits and moderation require a separate authenticated admin session.
+
+Vercel builds automatically on pushes to main. Render uses manual deployment. For backend changes, use **Manual Deploy → Deploy latest commit** in the Render dashboard, then verify both services. After updating secrets, redeploy each affected service.
+
+## 5. Verify the deployment
+
+- Confirm `/api/games` on Vercel returns the catalog with the response header `X-Catalog-Source: MongoDB`. The homepage can also display an offline catalog.
+- Open Pipeline and run a live request. Check for HTTP 200 and MongoDB. The 18-table schema describes the PostgreSQL coursework model.
+- Direct requests to the Render games endpoint should return 403. Unauthenticated admin requests through Vercel should return 401.
+- From `website`, run `npm run lint`, `npm test` and `npm run test:integration`. The suite exercises registration, bookmarks, quiz history, moderation, catalog edits and deletion on isolated databases.
+
+For use beyond the college demonstration, plan for email verification, account recovery, a shared rate limiter and a user data retention policy.

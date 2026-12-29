@@ -1,3 +1,4 @@
+import { requestBackend } from '../server/upstream.js'
 import { summarize } from '../src/metrics.js'
 import { groupSizes, arrange, invitation, calendar } from '../src/organize.js'
 import { roll, newPits, sow, playable, places } from '../src/play.js'
@@ -62,6 +63,26 @@ test('admin sessions require configuration and expire on the server', async t =>
   const old = 'admin:' + (Date.now() - 43200001)
   const signature = createHmac('sha256', process.env.SESSION_SECRET).update(old).digest('hex')
   assert.equal((await status('khel_admin=' + old + '.' + signature)).authenticated, false)
+})
+
+test('the hosted API rejects direct access and keeps its health check public', async t => {
+  const secret=randomUUID()
+  const previous=process.env.KHEL_PROXY_SECRET
+  process.env.KHEL_PROXY_SECRET=secret
+  const server=app.listen(0,'127.0.0.1')
+  t.after(()=>{
+    server.close()
+    if(previous===undefined) delete process.env.KHEL_PROXY_SECRET
+    else process.env.KHEL_PROXY_SECRET=previous
+  })
+  await once(server,'listening')
+  const url='http://127.0.0.1:'+server.address().port+'/api/'
+  const headers={'x-khel-client':'192.0.2.10','x-khel-proxy':secret}
+  assert.equal((await fetch(url+'health')).status,200)
+  assert.equal((await fetch(url+'games')).status,403)
+  assert.equal((await fetch(url+'auth/status',{headers:{...headers,'x-khel-proxy':randomUUID()}})).status,403)
+  assert.equal((await fetch(url+'auth/status',{headers:{...headers,'x-khel-client':'invalid'}})).status,400)
+  assert.equal((await fetch(url+'auth/status',{headers})).status,200)
 })
 
 test('every seed game has local artwork and a unique direct video', async () => {
@@ -170,4 +191,29 @@ test('catalog rejects malformed records and duplicate IDs before rendering', asy
   }
   const good = await fetchCatalog(seedGames,undefined,async () => Response.json(seedGames))
   assert.equal(good.offline,false)
+})
+
+test('the gateway retries startup pages only for reads, never for writes or API errors', async () => {
+  let calls = 0
+  const start = async () => {
+    calls++
+    if (calls===1) throw new TypeError('Connection closed')
+    if (calls===2) return new Response('<html>Starting</html>',{status:503})
+    return Response.json({ok:true})
+  }
+  const skipDelay = async () => {}
+  assert.equal((await requestBackend('test',{method:'GET'},start,skipDelay)).status,200)
+  assert.equal(calls,3)
+  for (const method of ['POST','PUT','DELETE']) {
+    calls=0
+    await assert.rejects(requestBackend('test',{method},start,skipDelay))
+    assert.equal(calls,1)
+  }
+  calls=0
+  const failure=await requestBackend('test',{method:'GET'},async()=>{
+    calls++
+    return Response.json({error:'Database unavailable'},{status:503})
+  },skipDelay)
+  assert.equal(failure.status,503)
+  assert.equal(calls,1)
 })

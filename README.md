@@ -1,6 +1,8 @@
 # Khel — Indian traditional games
 
-Khel is a React and Express catalog of Indian traditional games. The local coursework version uses PostgreSQL with **18 tables**. The hosted configuration uses MongoDB Atlas. See the [deployment guide](docs/DEPLOYMENT.md).
+[Open the live website](https://khel-mauve.vercel.app/) · [Try a live database request](https://khel-mauve.vercel.app/#pipeline)
+
+Khel is a React and Express catalog of Indian traditional games. The local coursework version uses PostgreSQL with **18 tables**. Vercel serves the public website, Render runs the API and MongoDB Atlas stores the hosted data. See the [deployment guide](docs/DEPLOYMENT.md).
 
 On a fresh clone, install Node.js 24, open `website`, run `npm ci`, then `npm run build`. Configure one database as described in the [website guide](website/README.md). Use `npm run dev` for local development. A clone does not contain credentials or the original local database.
 
@@ -17,7 +19,7 @@ Double-click **Start Khel.cmd** on the configured PC and open [Khel](http://127.
 | [Relational schema](docs/Relational_Schema.svg) or [PNG](docs/Relational_Schema.png) | PostgreSQL types, primary keys, 20 foreign keys and nullable fields |
 | [PostgreSQL guide](docs/POSTGRESQL_BEGINNER_GUIDE.txt) | Concepts, practice queries and viva examples |
 
-Open [Pipeline](http://127.0.0.1:5174/#pipeline) to trace a game request. The API joins the catalog and returns JSON. An authenticated administrator can edit the catalog in a transaction. Signed-in members can save games and contribute local traditions. [Analytics](http://127.0.0.1:5174/#analytics) combines browser activity with catalog geography and database aggregates.
+Open [Pipeline](https://khel-mauve.vercel.app/#pipeline) to trace a game request. The API joins the catalog and returns JSON. An authenticated administrator can edit the catalog in a transaction. Signed-in members can save games and contribute local traditions. [Analytics](https://khel-mauve.vercel.app/#analytics) combines browser activity with catalog geography and database aggregates.
 
 The workbook is a shareable seed dataset. Its seven account and activity sheets contain only the table structures. Website changes persist in PostgreSQL independently of Excel. The seed leaves five optional display fields empty. The site supplies defaults from the catalog and local media. The map, videos, stories and mini-games use website files and existing records.
 

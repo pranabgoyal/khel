@@ -37,7 +37,7 @@ Run from website.
 
 The integration command builds the production client and launches temporary databases and a headless Chrome browser. It sets its own targets and credentials. Windows x64 installs PostgreSQL 17 binaries as an optional package. Elsewhere set PG_BIN to a PostgreSQL binary directory with initdb, pg_ctl and pgcrypto installed. Run as a non-root user. Install Chrome or set CHROME_CHANNEL to a supported installed browser channel. The MongoDB test downloads and caches a server binary on its first run.
 
-The suite runs scripts 00–14 and the one-file SQL build in disposable databases. It checks both build paths, transaction demos, test account isolation, the unmigrated schema, migration repeatability, the editor role and browser workflows. It never needs the live password. For deployment use website as the Vercel root, configure the server environment there and supply a reachable database. Localhost URLs only work locally.
+The suite runs scripts 00–14 and the one-file SQL build in disposable databases. It checks both build paths, transaction demos, test account isolation, the unmigrated schema, migration repeatability, the editor role and browser workflows. It never needs the live password. For production follow the [Vercel, Render and Atlas guide](../docs/DEPLOYMENT.md). Database credentials belong on Render. Localhost URLs only work locally.
 
 ## Frontend and media
 

@@ -14,9 +14,9 @@ const sqlSteps = [
   [Layers,'Admin writes','Save or roll back','server/postgres.js and 04_functions_triggers.sql',
     'An admin submits a signed cookie and validated fields. The server uses a pooled connection and parameterized SQL. A failed edit rolls back all related changes. A trigger rejects a game name that belongs to another game as an alias.',
     'PUT /api/games/:id\n  → requireAdmin → requireEditor → validateGame\n  → BEGIN → UPDATE game → sync links\n  → COMMIT on success / ROLLBACK on error'],
-  [Cloud,'Deployment','Proposed hosting','vercel.json and api/index.js',
-    'Vercel can serve the built site and route /api requests to the Express function. A persistent PostgreSQL service needs a reachable connection and editor permissions. This diagram shows a deployment option. The live check identifies only the API responding here.',
-    'Browser → Vercel\n  static files → dist/\n  /api/* → api/index.js → Express\n           → pooled PostgreSQL connection\n\nServer settings (names only)\nDATABASE_URL · ADMIN_PASSWORD · SESSION_SECRET']
+  [Cloud,'Deployment','Local and hosted versions','vercel.json and api/index.js',
+    'The local Express server reads the PostgreSQL coursework database. The public site uses Vercel for React, Render for Express and MongoDB Atlas for storage. Changes stay in the database where they were made.',
+    'Local → Express → PostgreSQL\nHosted → Vercel → Render → Atlas\n\nLocal settings (names only)\nDATABASE_URL · ADMIN_PASSWORD · SESSION_SECRET']
 ]
 
 const mongoSteps = [
@@ -27,9 +27,9 @@ const mongoSteps = [
   [Layers,'Admin writes','Update the catalog','server/app.js and server/mongoStore.js',
     'Express checks the signed administrator cookie and validates the submitted fields. MongoDB updates the matching game document and returns the saved record.',
     'PUT /api/games/:id\\n  → requireAdmin → validateGame\\n  → Game.findOneAndUpdate(...)'],
-  [Cloud,'Deployment','GitHub, Vercel and Atlas','vercel.json and api/index.js',
-    'Vercel can build the website directory from GitHub and run Express as a function. The function uses a private connection string to reach MongoDB Atlas.',
-    'Browser → Vercel → /api → Express → Atlas\\n\\nServer settings (names only)\\nMONGODB_URI · ADMIN_PASSWORD · SESSION_SECRET']
+  [Cloud,'Deployment','How Khel is hosted','vercel.json and api/index.js',
+    'Vercel builds the React site from GitHub. Its server function sends requests to Express on Render using a private key. Render connects to MongoDB Atlas with a login restricted to the Khel database.',
+    'Browser → Vercel → /api → Render → Atlas\\n\\nServer settings (names only)\\nMONGODB_URI · ADMIN_PASSWORD · SESSION_SECRET']
 ]
 
 export default function Pipeline({games, source}) {

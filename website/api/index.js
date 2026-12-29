@@ -1,3 +1,4 @@
+import { requestBackend } from '../server/upstream.js'
 import { isIP } from 'node:net'
 
 // Keep cookies on the website domain. Never pass arbitrary headers, an
@@ -32,13 +33,12 @@ export default async function handler(req,res) {
       }
       if (Buffer.byteLength(body)>1048576) return res.status(413).json({error:'Request too large.'})
     }
-    const response=await fetch(origin+path,{method:req.method,body,headers,redirect:'error',signal:AbortSignal.timeout(90000)})
+    const response=await requestBackend(origin+path,{method:req.method,body,headers})
     for (const key of ['content-type','x-catalog-source','x-catalog-readonly','ratelimit','ratelimit-policy','retry-after']) {
       if(response.headers.has(key)) res.setHeader(key,response.headers.get(key))
     }
     const cookies=response.headers.getSetCookie()
     if (cookies.length) res.setHeader('Set-Cookie',cookies)
-    if (!response.headers.get('content-type')?.includes('application/json')) throw Error('Invalid API response')
     res.statusCode=response.status
     res.end(Buffer.from(await response.arrayBuffer()))
   } catch {
