@@ -50,7 +50,7 @@ export const mongoCommunity = {
       user=row._id
     }
     await sessions.insertOne({_id:hash,user,expiresAt:new Date(Date.now()+604800000)})
-    await sessions.deleteOne({_id:oldHash})
+    if (oldHash) await sessions.deleteOne({_id:oldHash})
     return user
   },
   async member(hash) {

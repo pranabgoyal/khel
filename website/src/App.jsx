@@ -134,6 +134,7 @@ export default function App() {
       setReadOnly(Boolean(result.readOnly))
       setOffline(result.offline)
       setLoading(false)
+      return result
     })
   }
 
@@ -147,6 +148,21 @@ export default function App() {
       .catch(() => { if (!signal.aborted) setAuthenticated(false) })
     return () => controller.abort()
   }, [])
+
+  // Keep the bundled catalogue usable while a sleeping host starts. A manual
+  // refresh cancels the background read so old responses cannot replace edits.
+  useEffect(() => {
+    if (!offline || loading) return
+    const controller=new AbortController()
+    let remaining=10
+    let timer
+    async function retryRead() {
+      const result=await loadGames(controller.signal)
+      if (result?.offline && --remaining>0) timer=setTimeout(retryRead,6000)
+    }
+    timer=setTimeout(retryRead,4000)
+    return ()=>{clearTimeout(timer);controller.abort()}
+  }, [offline,loading])
 
   function refreshGames() {
     setLoading(true)

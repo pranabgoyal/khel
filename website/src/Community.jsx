@@ -21,16 +21,18 @@ export function Account({member,games,onClose,onOpen}) {
     <h2>{user?user.username:register?'Create account':'Player sign in'}</h2>
     {error && <p role="alert">{error}</p>}
     {message && !error && <p role="status">{message}</p>}
-    {member.unavailable && !user ? <p role="status">{member.unavailable} Reload after reconnecting.</p> : !user ? <>
+    {member.unavailable && !user ? <p role="status">{member.unavailable} <button type="button" className="text-button" disabled={busy} onClick={member.retry}>{busy?'Connecting…':'Reconnect'}</button></p> : !user ? <>
       <p>Keep your favorites and recent games across devices. Guest bookmarks stay on this browser.</p>
       <form onSubmit={submit} key={String(register)}>
         <label>{register?'Username':'Username or email'}<input name="username" required autoComplete="username" maxLength={register?50:255}/></label>
         {register && <label>Email<input name="email" type="email" required autoComplete="email" maxLength={255}/></label>}
         <label>Password<input type="password" required name="password" minLength={8} autoComplete={register?'new-password':'current-password'}/></label>
         {register && <small>Use 3–50 letters, digits, dots or underscores for your username and at least 8 characters for your password.</small>}
-        <button className="primary-button" disabled={busy}>{register?'Register':'Sign in as player'}</button>
+        <button className="primary-button" aria-live="polite" disabled={busy}>
+          {!member.ready?'Connecting…':busy?(register?'Creating account…':'Signing in…'):register?'Register':'Sign in as player'}
+        </button>
       </form>
-      <button className="text-button" onClick={()=>{setRegister(!register);setMessage('');setError('')}}>{register?'Already registered? Sign in':'Create a player account'}</button>
+      <button className="text-button" disabled={member.ready && busy} onClick={()=>{setRegister(!register);setMessage('');setError('')}}>{register?'Already registered? Sign in':'Create a player account'}</button>
     </> : <>
       <div className="member-counts">{favorites.length} favorites · {user.entries.length} contributions</div>
       <form onSubmit={submit}>

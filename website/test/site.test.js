@@ -224,6 +224,27 @@ test('catalog rejects malformed records and duplicate IDs before rendering', asy
   assert.equal(good.offline,false)
 })
 
+test('guest checks need no backend and cookies cannot grant access at the gateway', async t => {
+  for (const [key,value] of Object.entries({KHEL_API_ORIGIN:'https://example.onrender.com',KHEL_PROXY_SECRET:randomUUID()})) {
+    const old=process.env[key]
+    process.env[key]=value
+    t.after(()=>{ if(old===undefined) delete process.env[key];else process.env[key]=old })
+  }
+  let calls=0
+  t.mock.method(globalThis,'fetch',async()=>{calls++;return Response.json({error:'Sign in to continue.'},{status:401})})
+  async function check(url,cookie='') {
+    const req={method:'GET',url,headers:{cookie,'x-vercel-forwarded-for':'192.0.2.1'}}
+    const res={setHeader(){},status(n){this.statusCode=n;return this},json(data){this.body=data},end(){}}
+    await handler(req,res)
+    return res
+  }
+  assert.equal((await check('/api/community/me')).statusCode,401)
+  assert.equal((await check('/api/auth/status')).body.authenticated,false)
+  assert.equal(calls,0)
+  assert.equal((await check('/api/community/me','khel_admin=other; khel_member=token')).statusCode,401)
+  assert.equal(calls,1)
+})
+
 test('the gateway retries startup pages only for reads, never for writes or API errors', async () => {
   let calls = 0
   const start = async () => {

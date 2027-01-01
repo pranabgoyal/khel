@@ -57,7 +57,7 @@ export function community(requireAdmin) {
     try {
       if (!db) {
         id=await mongo.login({register,login,email:register?field(req.body.email,255):null,password,
-          oldHash:token(req),hash:createHash('sha256').update(secret).digest('hex')})
+          oldHash:req.cookies.khel_member ? token(req) : null,hash:createHash('sha256').update(secret).digest('hex')})
         if (!id) return res.status(401).json({error:'Incorrect login or password.'})
       } else {
         await db.query('BEGIN')
@@ -80,6 +80,8 @@ export function community(requireAdmin) {
       throw error
     } finally { db?.release() }
     res.cookie('khel_member',secret,{httpOnly:true,sameSite:'lax',secure:process.env.NODE_ENV==='production',maxAge:604800000,path:'/'})
+    // Both inserts succeeded. A brand-new member has no history or saved games.
+    if (register && !db) return res.json({username:login,region:'',preference:'Any',saved:[],history:[],entries:[]})
     res.json(await profile(id))
   })
   router.post('/logout',async(req,res)=>{

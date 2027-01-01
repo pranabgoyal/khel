@@ -17,6 +17,14 @@ export default async function handler(req,res) {
   const headers={'x-khel-proxy':secret,'x-khel-client':ip}
   for (const key of ['content-type','sec-fetch-site']) if (req.headers[key]) headers[key]=req.headers[key]
   headers.cookie=(req.headers.cookie||'').split(/;\s*/).filter(c=>/^khel_(member|admin)=/.test(c)).join('; ')
+  // A new visitor has no session to look up. Never infer authentication here.
+  if (req.method==='GET') {
+    const route=path.split('?')[0]
+    if (route==='/api/community/me' && !/(^|; )khel_member=/.test(headers.cookie))
+      return res.status(401).json({error:'Sign in to continue.'})
+    if (route==='/api/auth/status' && !/(^|; )khel_admin=/.test(headers.cookie))
+      return res.status(200).json({authenticated:false})
+  }
   try {
     let body
     if (!['GET','HEAD'].includes(req.method)) {
@@ -38,6 +46,9 @@ export default async function handler(req,res) {
     res.statusCode=response.status
     res.end(Buffer.from(await response.arrayBuffer()))
   } catch {
-    res.status(503).json({error:'Server is starting or unavailable. Please retry.'})
+    const uncertain=path.split('?')[0]==='/api/community/register'
+    res.status(503).json({error:uncertain
+      ? 'Registration could not be confirmed. Try signing in before registering again.'
+      : 'Server is starting or unavailable. Please retry.'})
   }
 }

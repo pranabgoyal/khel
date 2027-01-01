@@ -41,7 +41,9 @@ The production service is [khel](https://dashboard.render.com/web/srv-dcpbtel9fd
 
 Generate independent secrets with a password manager. Keep all credentials out of Git, frontend variables and browser storage. Leave DATABASE_URL unset on Render. Rotate SESSION_SECRET when changing admin access to invalidate existing admin sessions.
 
-The free service can sleep after 15 minutes without traffic. Read requests retry while the service starts. Writes are never automatically retried. If a write times out, check the saved record before sending it again.
+The free service can sleep after 15 minutes without traffic. On startup, Express starts connecting to Atlas and preparing indexes immediately. The Vercel function runs in Singapore (`sin1`), near the Render service. It answers anonymous session checks locally when there is no corresponding cookie. A cookie always requires server verification.
+
+For a presentation, open the website before the session and run a Pipeline request. Confirm HTTP 200 and MongoDB. If a read times out, the catalogue stays usable in read-only mode and checks for recovery in the background. The proxy limits reads to 6.5 seconds and writes to 10 seconds per request. Writes are never automatically replayed. If registration cannot be confirmed, try signing in first.
 
 ## 4. Connect Vercel to GitHub
 

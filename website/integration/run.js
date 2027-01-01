@@ -37,7 +37,8 @@ async function checkMembers(source) {
   cookie=''
   await call('community/me',401)
   const person={username:'priya',email:'priya@example.com',password:randomUUID()}
-  await call('community/register',200,'POST',person)
+  const registered=await call('community/register',200,'POST',person)
+  assert.deepEqual(registered,await call('community/me'))
   await call('community/register',409,'POST',person)
   await call('community/favorites/2147483647',404,'PUT',{saved:true})
   const firstCookie=cookie
